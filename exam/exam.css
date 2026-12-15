@@ -1,0 +1,440 @@
+/* ══════════════════════════════════════════════════════════════════
+   בחינה מסכמת · עיצוב המערכת
+
+   ⚠️ **הטוקנים מועתקים מ-app/styles.css ולא מיובאים ממנו.**
+      ייבוא היה מביא גם את פריסת מסך העבודה — שלוש עמודות, עורך,
+      ‏body{overflow:hidden} — ומסך הבחינה **כן נגלל**. הטוקנים הם
+      אותם ערכים בדיוק; מקורם design/system.
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --primary:      #3D6FE5;
+  --accent-end:   #8B5CF6;
+  --green:        #16A34A;
+  --gold:         #B8860B;
+  --sand:         #F4EBE4;
+  --sand-ink:     #7A6A5E;
+  --red:          #E24C4C;
+  --slate:        #4A5568;
+  --surface:      #FFFFFF;
+  --canvas:       #F8F9FD;
+  --navy:         #1E2A38;
+  --line:         #E3E6EF;
+
+  --topbar:       52px;
+  --pad:          16px;
+  --radius-sm:     8px;
+  --radius-md:    12px;
+  --radius-lg:    16px;
+
+  --glow: 0 12px 32px -10px rgba(89,71,235,.16), 0 2px 8px rgba(20,20,40,.04);
+
+  --ui: "Assistant", "Heebo", "Segoe UI", Arial, sans-serif;
+  --mono: Consolas, "Courier New", ui-monospace, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font: 400 15px/1.55 var(--ui);
+  letter-spacing: 0;
+  color: #22262F;
+  background: var(--canvas);
+  min-height: 100dvh;
+}
+
+[hidden] { display: none !important; }
+
+/* ══ מסכי ביניים ═════════════════════════════════════════════════════
+   ⛔ **אין כאן מסך כניסה, ואין להחזיר אותו.** התלמיד מגיע מהמערכת
+      עם אסימון. ‏.center-page משרת את מסך ההמתנה בלבד. */
+.center-page {
+  display: grid; place-items: center; min-height: 100dvh;
+  padding: 24px 16px;
+}
+
+/* הגובה שמור גם כשאין שגיאה: אחרת הכפתור קופץ בדיוק כשטעית. */
+.login-error {
+  min-height: 24px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--red); text-align: center;
+}
+
+/* ══ כפתורים ═════════════════════════════════════════════════════════ */
+.btn {
+  height: 40px; padding: 0 18px; border-radius: var(--radius-md);
+  border: 1.5px solid #CBD2E0; background: var(--surface);
+  color: var(--primary); font: 600 13.5px var(--ui); cursor: pointer;
+}
+.btn:hover { background: #F4F6FC; }
+.btn.primary {
+  border: 0; color: #fff; border-radius: 999px; padding: 0 26px;
+  background: linear-gradient(135deg, var(--primary), var(--accent-end));
+  box-shadow: 0 6px 18px -6px rgba(89,71,235,.5);
+}
+.btn.primary:hover { background: linear-gradient(135deg, #3663D2, #7C4BE0); }
+.btn.primary:active { transform: translateY(-1px); }
+.btn[disabled] { opacity: .5; cursor: default; transform: none; }
+
+/* ══ כרטיסים מרכזיים · המתנה, הוגש ═══════════════════════════════════ */
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--glow);
+  padding: 34px 30px; width: min(460px, 100%);
+}
+.card.center { text-align: center; }
+.card h2 { font-size: 20px; margin-bottom: 10px; color: var(--navy); }
+.card .btn { margin-top: 18px; }
+.big-icon {
+  font-size: 40px; line-height: 1; margin-bottom: 14px;
+  color: var(--primary);
+}
+.big-icon.ok {
+  width: 64px; height: 64px; margin: 0 auto 16px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: rgba(22,163,74,.1); color: var(--green); font-size: 34px;
+}
+.muted { color: var(--slate); font-size: 14px; margin-bottom: 8px; }
+.muted.small { font-size: 12.5px; color: #8B94A6; margin-top: 16px; }
+.score {
+  margin-top: 18px; padding: 14px; border-radius: var(--radius-md);
+  background: var(--canvas); border: 1px solid var(--line);
+  font-size: 15px; color: var(--navy);
+}
+/* ‏LTR מבודד, מאותה סיבה בדיוק כמו המונה בסרגל: "21/35" בפסקה RTL
+   מוצג כ-"35/21". ראה .tb.num. */
+.score b {
+  font-family: var(--mono); font-size: 20px; color: var(--primary);
+  direction: ltr; unicode-bidi: isolate;
+}
+
+/* ══ הסרגל ═══════════════════════════════════════════════════════════ */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  height: var(--topbar);
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 var(--pad);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-weight: 700; font-size: 15px; white-space: nowrap;
+  background: linear-gradient(135deg, var(--primary), var(--accent-end));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sep { width: 1px; height: 18px; background: var(--line); flex: none; }
+.tb { font-size: 13px; color: var(--slate); white-space: nowrap; }
+/* ⚠️ **‏LTR מבודד, אחרת המונה מתהפך.** נמדד: "0 / 49" בסרגל RTL
+   הוצג כ-"49 / 0" — התלמיד קורא שענה על 49 מתוך 0. שני המספרים
+   והלוכסן הם תווים ניטרליים או חלשים, והפסקה RTL סידרה אותם מימין
+   לשמאל. ‏isolate מוציא את הצירוף מהפסקה במקום להילחם בו. */
+.tb.num {
+  font-family: var(--mono); color: #22262F; font-weight: 600;
+  direction: ltr; unicode-bidi: isolate;
+}
+.nav { margin-inline-start: auto; display: flex; align-items: center; gap: 12px; }
+.topbar .btn { height: 34px; padding: 0 20px; }
+
+/* מצב השמירה. שלושה מצבים, שלושה צבעים, בלי אנימציה שמסיחה. */
+.tb.save { font-size: 12.5px; color: #9AA3B7; }
+.tb.save.dirty { color: var(--gold); }
+.tb.save.failed { color: var(--red); }
+
+/* ══ הפריסה · שאלה אחת, גובה המסך ════════════════════════════════════
+   ⛔ **‏position:fixed ולא זרימה רגילה, וזו הדרישה המרכזית.** המסך
+      מחולק לארבעה פסים — סרגל, ציר, שאלה, מעבר — והשאלה מקבלת את
+      כל מה שנשאר. **הדף עצמו אינו נגלל**, ולכן אין "למטה" שתלמיד
+      יכול לפספס.
+   ⚠️ **‏100dvh ולא 100vh.** בדפדפן נייד 100vh כולל סרגל כתובת שנעלם,
+      וכפתור "הבאה" היה יורד מתחת לקצה המסך.
+   ⚠️ **מסך המשוב בסוף דווקא כן נגלל** — הוא דף חזרה. לכן הוא מחוץ
+      למעטפת הזאת ובזרימה רגילה. */
+#view-exam {
+  position: fixed; inset: 0; z-index: 1;
+  display: grid;
+  grid-template-rows: var(--topbar) auto minmax(0, 1fr) auto;
+  background: var(--canvas);
+}
+
+/* ══ ציר ההתקדמות ════════════════════════════════════════════════════
+   ⚠️ **מד רציף וגם נקודות.** המד עונה על "כמה נשאר" במבט, והנקודות
+      הן הניווט: כל אחת היא כפתור לשאלה. */
+.progress {
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 10px var(--pad) 12px;
+}
+.bar {
+  height: 4px; border-radius: 2px; background: var(--line);
+  overflow: hidden; margin-bottom: 10px;
+  max-width: 1000px; margin-inline: auto;
+}
+.bar i {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent-end));
+  transition: width .25s ease;
+}
+.track {
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  max-width: 1000px; margin-inline: auto;
+}
+.tick {
+  width: 30px; height: 26px; flex: none;
+  border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); color: #9AA3B7;
+  font: 600 12px var(--mono); cursor: pointer;
+}
+.tick:hover { border-color: var(--primary); color: var(--primary); }
+/* שאלה פתוחה — מסגרת מקווקוות, כדי שהתלמיד יראה מראש איפה חלק ב'. */
+.tick.part-b { border-style: dashed; }
+.tick.done {
+  background: rgba(61,111,229,.1); border-color: rgba(61,111,229,.4);
+  color: var(--primary);
+}
+/* ⚠️ **"איפה אני" חזק מ"ענית".** בלי זה הציר אומר כמה נשאר ולא איפה
+   אתה עומד, ותלמיד שחזר אחורה מאבד את המקום. */
+.tick.here {
+  border-color: var(--primary); color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent-end));
+  box-shadow: 0 0 0 3px rgba(61,111,229,.18);
+}
+
+/* ══ במה · השאלה הנוכחית ═════════════════════════════════════════════ */
+/* ⚠️ **אמריקאית ממורכזת, פתוחה נמתחת.** שאלה עם ארבע אפשרויות בכרטיס
+   בגובה מסך מלא משאירה חצי מסך ריק מתחת לאפשרות האחרונה; שאלה פתוחה
+   דווקא צריכה את כל הגובה, כי שם הגובה הוא המקום לפתרון. */
+.stage {
+  min-height: 0;                     /* חובה, אחרת הילד גולש מהגריד */
+  display: grid; align-items: center;
+  padding: 16px var(--pad);
+}
+.q { max-height: 100%; }
+.q.open { height: 100%; }
+
+/* ══ מעבר ════════════════════════════════════════════════════════════ */
+.navbar {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 12px var(--pad);
+  background: var(--surface); border-top: 1px solid var(--line);
+}
+.navbar .btn { height: 42px; min-width: 130px; }
+.btn.ghost {
+  background: var(--surface); color: var(--slate);
+  border: 1px solid var(--line);
+}
+.btn.ghost:hover { background: #F4F6FC; }
+#t-pos {
+  min-width: 72px; text-align: center;
+  font: 600 13px var(--mono); color: var(--slate);
+  /* ⚠️ **‏ltr isolate.** "4 / 15" בתוך הקשר RTL נקרא הפוך — נמדד. */
+  direction: ltr; unicode-bidi: isolate;
+}
+
+/* ══ שאלה ════════════════════════════════════════════════════════════ */
+.q {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-lg); padding: 20px 24px;
+  box-shadow: var(--glow);
+  width: 100%; max-width: 880px; margin-inline: auto;
+  /* ⚠️ **עמודה עם גלילה פנימית כרשת ביטחון.** בתכנון השאלה נכנסת
+     בשלמותה; במסך נמוך במיוחד עדיף שגוף השאלה ייגלל מאשר שייחתך
+     בשקט מתחת לקצה. */
+  display: flex; flex-direction: column; gap: 12px;
+  min-height: 0; overflow: auto;
+}
+.q-head {
+  display: flex; gap: 10px; align-items: baseline; width: 100%;
+}
+.q-n {
+  font: 700 15px var(--mono); color: var(--primary); flex: none;
+  min-width: 24px;
+}
+.q-text { font-size: 17px; line-height: 1.6; color: #22262F; }
+
+/* שורת ההקשר: פרק, ניקוד, וסוג השאלה. */
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font-size: 11.5px; color: var(--slate);
+  background: var(--canvas); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 10px;
+}
+.chip.pts { color: var(--gold); border-color: #EADFC2; background: #FDF9EF; }
+.chip.kind { color: var(--primary); border-color: rgba(61,111,229,.3);
+             background: rgba(61,111,229,.06); }
+
+/* גוש קוד בתוך שאלה. ⚠️ **‏LTR מבודד:** הקוד חייב להיקרא בסדר
+   שנכתב, גם כשהוא מכיל מחרוזת בעברית. */
+.q pre {
+  background: var(--navy); color: #E8EDF7;
+  border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px;
+  direction: ltr; text-align: left; unicode-bidi: isolate;
+  font: 400 13px/1.6 var(--mono); overflow-x: auto;
+}
+.q code {
+  font: 400 13.5px var(--mono); unicode-bidi: plaintext;
+  background: #F2F4FA; border-radius: 4px; padding: 1px 5px;
+}
+
+/* ══ אפשרויות ════════════════════════════════════════════════════════ */
+.opts { display: grid; gap: 7px; border: 0; }
+.opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.opt:hover { background: #F7F9FE; border-color: #C3C9D6; }
+.opt input { position: absolute; opacity: 0; width: 0; height: 0; }
+.opt .letter {
+  width: 24px; height: 24px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--line); background: var(--canvas);
+  font: 700 12px var(--ui); color: var(--slate);
+}
+.opt .txt { font-size: 14.5px; line-height: 1.5; padding-top: 2px; }
+/* ⚠️ **אפשרות שמכילה מספר או קוד.** ‏plaintext קובע כיוון לפי התו
+   החזק הראשון בכל שורה — כך "‎1400, ‎10 תשלומים" לא מתהפך. נמדד
+   בעבודה על העורך: לשורה שמתחילה בקוד זה הכיוון הנכון. */
+.opt .txt { unicode-bidi: plaintext; }
+.opt:has(input:checked) {
+  border-color: var(--primary); background: rgba(61,111,229,.06);
+}
+.opt:has(input:checked) .letter {
+  background: var(--primary); border-color: var(--primary); color: #fff;
+}
+.opt:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* ══ תשובה פתוחה ═════════════════════════════════════════════════════
+   ⛔ **השדה תופס את כל הגובה שנשאר, ואינו ניתן לשינוי גודל.** בשאלה
+      פתוחה המקום לפתרון הוא המסך: התלמיד רואה מראש כמה מקום יש לו
+      ואינו גולל בזמן שהוא כותב. ‏resize היה מאפשר לגרור אותו מעבר
+      לקצה המסך — בדיוק מה שהמבנה הזה בא למנוע. */
+.answer {
+  width: 100%; flex: 1 1 auto; min-height: 140px; resize: none;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line); border-radius: var(--radius-md);
+  background: var(--canvas); color: #22262F;
+  font: 400 14.5px/1.65 var(--ui);
+  /* ⚠️ **‏plaintext, וזה נמדד ולא מונח.** תשובה פתוחה מערבת עברית
+     וקוד, ו-plaintext קובע כיוון לכל שורה בנפרד לפי התו החזק הראשון
+     שבה: שורת הסבר נקראת מימין, ושורה שמתחילה ב-print נקראת משמאל,
+     באותו שדה ובלי שהתלמיד עושה דבר.
+
+     ⚠️ **מה שזה לא פותר, ונמדד כאן:** בשורה כמו
+     ‏`print("דן כהן")` הסוגריים והמרכאות **מוצגים הפוך** —
+     נמדד `print)"ןהכ ןד"(`. זה אלגוריתם הכיווניות של יוניקוד
+     עובד כשורה: זוג סוגריים שעוטף טקסט עברי מקבל את כיוונו.
+     **הטקסט השמור תקין** — נבדק מול מה שנשלח לשרת — וזו בדיוק
+     ההתנהגות של עורך הקוד במערכת, כלומר מה שהתלמידים כבר מכירים.
+     ⛔ **‏ltr isolate אינו שיפור כאן אלא החלפת בעיה.** הוא מסדר את
+     הקוד ומקלקל את הפרוזה: כל שורת הסבר בעברית הייתה נצמדת שמאלה
+     והנקודה בסופה עוברת צד. רוב תשובות חלק ב' הן פרוזה. */
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+.answer:focus {
+  outline: 2px solid var(--primary); outline-offset: 1px;
+  background: var(--surface);
+}
+.answer::placeholder { color: #B6BCCB; }
+.count { font-size: 11.5px; color: #9AA3B7; margin-top: 5px; text-align: left; }
+
+/* ══ מסך המשוב ═══════════════════════════════════════════════════════
+   ⚠️ **הדף היחיד שנגלל.** הבחינה עצמה היא שאלה אחת בלי גלילה; זה
+      דף חזרה, והתלמיד אמור לרוץ עליו מלמעלה למטה. */
+.done-page { padding: 24px var(--pad) 60px; }
+.done-wrap { max-width: 760px; margin-inline: auto; }
+.center-text { text-align: center; }
+
+.score-big { font: 700 44px/1 var(--mono); color: var(--navy); margin-bottom: 6px;
+             direction: ltr; unicode-bidi: isolate; }
+.score-big .of { font: 400 15px var(--ui); color: #9AA3B7; }
+.score-sub { font-size: 15px; color: var(--navy); margin-bottom: 10px; }
+/* ⚠️ **"חלק ב' ייבדק בנפרד" חייב להיות קריא ולא הערת שוליים.** בלעדיה
+   תלמיד קורא 42 כציון סופי מתוך 100 והולך הביתה מיואש בלי סיבה. */
+.score-note {
+  font-size: 13px; color: #8A6410; background: #FBF3E2;
+  border: 1px solid #E8D8AE; border-radius: var(--radius-md);
+  padding: 8px 12px; margin-bottom: 10px;
+}
+.score-chapters { font-size: 12.5px; color: var(--slate); }
+
+.review { margin-top: 24px; }
+.review h3 { font-size: 17px; color: var(--navy); margin-bottom: 14px; }
+.rev {
+  background: var(--surface); border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--line);
+  border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 10px;
+}
+.rev.bad { border-inline-start-color: var(--red); }
+.rev.ok  { border-inline-start-color: var(--green); opacity: .72; }
+.rev-head { display: flex; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+.rev-mark { font: 700 15px var(--mono); flex: none; }
+.rev.bad .rev-mark { color: var(--red); }
+.rev.ok  .rev-mark { color: var(--green); }
+.rev-n { font: 700 13px var(--mono); color: var(--slate); flex: none; }
+.rev-q { font-size: 14.5px; line-height: 1.55; }
+.rev pre {
+  background: var(--navy); color: #E8EDF7; border-radius: var(--radius-sm);
+  padding: 9px 12px; margin-bottom: 8px;
+  direction: ltr; text-align: left; unicode-bidi: isolate;
+  font: 400 12.5px/1.6 var(--mono); overflow-x: auto;
+}
+.rev code {
+  font: 400 13px var(--mono); unicode-bidi: plaintext;
+  background: #F2F4FA; border-radius: 4px; padding: 1px 5px;
+}
+.rev-line {
+  display: flex; gap: 8px; align-items: baseline;
+  font-size: 14px; margin-top: 5px;
+}
+.rev-line .tag { font-size: 11.5px; color: #9AA3B7; flex: none; min-width: 42px; }
+.rev-line .letter {
+  width: 20px; height: 20px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  font: 700 11px var(--ui); color: #fff;
+}
+.rev-line.mine .letter { background: var(--red); }
+.rev-line.right .letter { background: var(--green); }
+.rev-line .txt { unicode-bidi: plaintext; }
+.rev-line .none { color: #9AA3B7; font-style: italic; }
+.rev-ch { font-size: 11.5px; color: #9AA3B7; margin-top: 8px; }
+
+/* ══ שורת מצב צפה · כשל שמירה ════════════════════════════════════════
+   ⚠️ **רק כשל שמירה מקבל רעש.** שמירה שעובדת היא טקסט קטן בסרגל;
+      שמירה שנכשלת חייבת להיות משהו שאי אפשר לפספס, כי התלמיד עובד
+      בלי לדעת שעבודתו לא מגיעה לשום מקום. */
+.offline {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30;
+  background: #FBF3E2; border-top: 1px solid #E8D8AE;
+  color: #8A6410; font-size: 13.5px;
+  padding: 10px var(--pad); text-align: center;
+}
+.offline b { color: #6E4F08; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ══ הדפסה ═══════════════════════════════════════════════════════════
+   לא התרחיש המתוכנן, אבל מחשב שנופל ומורה שרוצה את המסך על נייר
+   הוא תרחיש שקורה. */
+@media print {
+  .topbar, .progress, .navbar, .offline { display: none !important; }
+  body { background: #fff; }
+  /* ‏fixed לא מודפס כראוי — מחזירים לזרימה לדף אחד. */
+  #view-exam { position: static; display: block; }
+  .stage { padding: 0; }
+  .q { break-inside: avoid; box-shadow: none; overflow: visible; }
+  .rev { break-inside: avoid; }
+}
+
+/* ⚠️ **מסך נמוך.** מתחת ל-560px גובה הציר מתקצר והריפוד יורד, כדי
+   שהשאלה תישאר גדולה מהכרום שסביבה. */
+@media (max-height: 560px) {
+  .progress { padding: 6px var(--pad) 8px; }
+  .tick { height: 22px; width: 26px; font-size: 11px; }
+  .stage { padding: 10px var(--pad); }
+  .q { padding: 14px 16px; gap: 8px; }
+  .q-text { font-size: 15px; }
+  .navbar { padding: 8px var(--pad); }
+  .navbar .btn { height: 36px; }
+}

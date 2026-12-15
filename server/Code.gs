@@ -57,6 +57,29 @@ var SHEETS = {
   // נגזרת בלבד — נבנה מחדש מהתפריט. מחיקתו לא מוחקת דבר.
   dashboard: ['id', 'שם', 'קליטה', 'בסיס', 'הגשות', 'בדיקות', 'שיחות',
               'פעילות אחרונה', 'מצב'],
+
+  // ── הבחינות · ההיגיון ב-ExamActions.gs ──────────────────────────────
+  // ⚠️ **המפתח בכל שלושתם הוא הזוג (id, exam)**, לא id לבדו. תלמיד
+  //    ניגש גם לבחינת ההכנה וגם למסכמת; מפתח לפי id היה גורם להגשה
+  //    השנייה לדרוס את הראשונה.
+  // ⚠️ **answers הוא JSON בתא אחד.** לא לערוך ביד — הטיוטה היא מה
+  //    שמחזיר תלמיד שהמחשב שלו נפל באמצע הבחינה.
+  examAttempts: ['id', 'exam', 'name', 'started', 'lastSeen', 'answered',
+                 'submitted', 'machine'],
+  examDrafts: ['id', 'exam', 'updated', 'answers'],
+  // ⚠️ **‏openPoints ו-grade נכתבים מהתפריט**, אחרי בדיקת חלק ב'.
+  examResults: ['ts', 'id', 'name', 'exam', 'label', 'mcqPass', 'mcqTotal',
+                'mcqPoints', 'openPoints', 'grade', 'perChapter', 'doc'],
+  // ⚠️ **זה משטח הבדיקה של חלק ב'.** שורה לכל תשובה פתוחה — מיון לפי q
+  //    נותן את כל הכיתה על אותה שאלה, וזו הדרך היחידה לבדוק באותה
+  //    אמת מידה. הניקוד נכנס לעמודת points בלבד.
+  examOpen: ['id', 'name', 'exam', 'q', 'chapter', 'maxPoints', 'points',
+             'question', 'answer'],
+  // ⚠️ **קידום הדרגה על ציון מעל 90.** שורה אחת לכל קידום, לכל החיים.
+  //    ‏shown מסמן שהתלמיד כבר ראה את המסך הקופץ — בלעדיו הוא היה
+  //    קופץ בכל כניסה, בכל מחשב.
+  //    ⛔ **מחיקת שורה כאן לוקחת מתלמיד דרגה שכבר הוענקה לו.**
+  examBoost: ['ts', 'id', 'exam', 'grade', 'xp', 'toRank', 'shown'],
 };
 
 // ═══ נקודת הכניסה ═════════════════════════════════════════════════════
@@ -69,7 +92,7 @@ var SHEETS = {
 //    ‏2026-10-04: קוד הגיבוי נוסף בלי העלאת המספר, ואז הקובץ בתיקייה
 //    והקוד בעורך הראו **אותה גרסה והיו שונים ב-75 שורות** — בדיוק
 //    השאלה שהחותמת אמורה לענות עליה.
-var VERSION = '2026-11-08a';
+var VERSION = '2026-12-15b';
 
 function doGet(e) {
   // ⚠️ **בלי שמות וקודים.** האבחון אומר כמה שורות ואיזה כותרות, ולא
@@ -165,6 +188,10 @@ var ACTIONS = {
   adminStudent: doAdminStudent,
   adminSetWeek: doAdminSetWeek,
   adminSetStudentWeek: doAdminSetStudentWeek,
+  // הבחינות — ההיגיון ב-ExamActions.gs. **אין להן doGet/doPost משלהן.**
+  examQuestions: doExamQuestions,
+  examSave: doExamSave,
+  examSubmit: doExamSubmit,
 };
 
 function json(obj) {
@@ -381,6 +408,16 @@ function loadState(id) {
                !!(mine && String(mine.onboarded) === 'yes'),
     onboardTurns: onboardTurns(id),
     chat: loadChat(id, week),
+    // ⚠️ **הדגל שמנתב לבחינה.** ‏'' = שבוע לימוד רגיל. מזהה בחינה =
+    //    ‏login.js ו-app.js שולחים את התלמיד ל-exam/ במקום למסך העבודה.
+    //    הניתוב נגזר מהשבוע, ולכן חריגה אישית ב-overrides משאירה את מי
+    //    שנשאר מאחור בשבוע שלו — **הוא לא נגרר לבחינה.**
+    exam: typeof examForWeek === 'function' ? examForWeek(week) : '',
+    // ⚠️ **קידום שהתלמיד טרם ראה, מחכה לו בכניסה.** קידום על ציון
+    //    בחינה אינו נולד מהגשה של התלמיד אלא מבדיקה של המורה, ולכן
+    //    אין בקשה שאפשר לתלות עליו — הוא חייב להגיע עם מצב הכניסה.
+    promotion: typeof examPendingPromotion === 'function'
+      ? examPendingPromotion(id) : null,
   };
 }
 
@@ -496,6 +533,10 @@ var RANKS = [
 //    היא דרגה שאלעד לא יבטיח בה דבר.
 var RANK_GIFT = {
   D2: 'עורך קוד צבעוני',
+  // ⚠️ **רק משתנים שהתלמיד כתב** — לא מילים שמורות ולא פונקציות.
+  //    ראה app/complete.js. הניסוח כאן הוא מה שאלעד מבטיח לתלמיד,
+  //    ולכן הוא חייב לתאר בדיוק את מה שנפתח.
+  D3: 'השלמת שמות משתנים בעורך',
 };
 
 // ⚠️ **‏10% על כל משימה, מצטבר לפי דרגה.** המכפיל נגזר מהדרגה שהתלמיד
@@ -585,6 +626,11 @@ function walletFor(id) {
                 rankAt: RANKS[idxAt].id });
     total += amount + bonus;
   }
+  // ⚠️ **תוספת הבחינה נזקפת כאן ולא "מוזרקת" ל-XP.** ‏walletFor מחשב
+  //    הכול מחדש בכל טעינה מתוך ההגשות; מספר שהיינו כותבים פעם אחת
+  //    לאיזשהו תא היה נמחק בחישוב הבא. ראה examMaybePromote.
+  if (typeof examBoostXp === 'function') xp += examBoostXp(id);
+
   // ⚠️ **ערכי ה-XP נשלחים ואינם משוכפלים בלקוח.** הם נזקפים כאן,
   //    ומסך העבודה מציג אותם לתלמיד — "כמה אני מרוויח על המשימה"
   //    הייתה שאלה שלא נענתה בשום מקום במסך.
@@ -770,6 +816,14 @@ function doPromo(req) {
     '- השוואה לתלמיד אחר, ציון או דירוג.\n' +
     '- להבטיח דבר שאינו ברשימת הקבועים.\n' +
     '- לפתוח באותו משפט שפתחת בו קידום קודם.\n';
+
+  // ⚠️ **מסמנים כאן שהמסך הוצג, ולא בלקוח.** זו הנקודה שבה התלמיד
+  //    באמת ראה את הקידום — הוא לחץ על הכפתור והבקשה הגיעה. סימון
+  //    ב-localStorage היה מקפיץ את המסך שוב בכל מחשב אחר.
+  if (typeof examMarkPromotionShown === 'function') {
+    try { examMarkPromotionShown(id); }
+    catch (e) { /* הקידום תקף גם אם הסימון נכשל */ }
+  }
 
   var key = prop('ANTHROPIC_API_KEY');
   // ⚠️ **נפילה של המודל לא מבטלת את הקידום.** הדרגה, ה-10% והמתנה
@@ -1003,10 +1057,20 @@ function doAdminStudent(req) {
            chat: talk, intake: intake, baseline: base };
 }
 
+/**
+ * ⚠️ **שבועות הבחינה מותרים כאן, וזה מה שפותח בחינה.** ‏98 ו-99 אינם
+ *    שבועות לימוד; הם מופו ב-ExamActions.gs ל-exam-practice ול-exam-01.
+ *    בלי החריג הזה הטווח 1..30 היה חוסם, ולבחינה היה צריך מתג שני.
+ */
+function isWeekAllowed(n) {
+  if (n >= 1 && n <= 30) return true;
+  return typeof examForWeek === 'function' && !!examForWeek(n);
+}
+
 function doAdminSetWeek(req) {
   readAdminToken(req.token);
   var n = Number(req.week);
-  if (!(n >= 1 && n <= 30)) return { error: 'מספר שבוע לא תקין' };
+  if (!isWeekAllowed(n)) return { error: 'מספר שבוע לא תקין' };
   PropertiesService.getScriptProperties().setProperty('ACTIVE_WEEK', String(n));
   return { ok: true, activeWeek: n };
 }
@@ -1017,7 +1081,9 @@ function doAdminSetStudentWeek(req) {
   var id = String(req.id || '');
   if (!id) return { error: 'חסר מזהה תלמיד' };
   var n = Number(req.week) || 0;
-  if (n && !(n >= 1 && n <= 30)) return { error: 'מספר שבוע לא תקין' };
+  // ⚠️ חריגה אישית לשבוע בחינה פותחת בחינה **לתלמיד אחד** — למי שנעדר
+  //    ביום הבחינה ומשלים אותה בנפרד.
+  if (n && !isWeekAllowed(n)) return { error: 'מספר שבוע לא תקין' };
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -1644,6 +1710,12 @@ function onOpen() {
     .addItem('פתח שבוע לכיתה…', 'setActiveWeek')
     .addItem('קבע סיסמת מורה…', 'setTeacherPassword')
     .addSeparator()
+    // הבחינות — ההיגיון ב-ExamActions.gs. הפתיחה עצמה היא "פתח שבוע":
+    // ‏98 = בחינת הכנה, 99 = בחינה מסכמת.
+    .addItem('מצב הבחינות', 'examStatus')
+    .addItem('חשב ציונים סופיים', 'examComputeGrades')
+    .addItem('פתח בחינה מחדש לתלמיד…', 'examReopenStudent')
+    .addSeparator()
     .addItem('איזו גרסה שמורה כאן?', 'showVersion')
     .addSeparator()
     .addItem('גבה עכשיו', 'backupNow')
@@ -1667,16 +1739,30 @@ function setActiveWeek() {
     'השבוע הפעיל כרגע: ' + now + '\n\n' +
     'הקלד מספר שבוע חדש.\n' +
     'התלמידים יראו אותו בטעינה הבאה של מסך העבודה.\n\n' +
-    '⚠️ יש לוודא שהשבוע ארוז באפליקציה — אחרת הוא לא יוצג.',
+    '⚠️ יש לוודא שהשבוע ארוז באפליקציה — אחרת הוא לא יוצג.\n\n' +
+    'בחינות:\n' +
+    '  98 — בחינת הכנה (תרגול, עם ציון מיד בסוף)\n' +
+    '  99 — בחינה מסכמת (ללא ציון מיד בסוף)',
     ui.ButtonSet.OK_CANCEL);
   if (res.getSelectedButton() !== ui.Button.OK) return;
 
   var n = Number(String(res.getResponseText()).trim());
-  if (!(n >= 1 && n <= 30)) {
-    ui.alert('מספר לא תקין. צריך מספר שבוע בין 1 ל-30.');
+  if (!isWeekAllowed(n)) {
+    ui.alert('מספר לא תקין. שבוע לימוד בין 1 ל-30, או 98 / 99 לבחינה.');
     return;
   }
   PropertiesService.getScriptProperties().setProperty('ACTIVE_WEEK', String(n));
+
+  // ⚠️ **פתיחת בחינה אינה פעולה שגרתית, והמסך אומר את זה.** המורה
+  //    צריך לדעת שמרגע זה כל הכיתה בטעינה הבאה נכנסת לבחינה.
+  var slug = typeof examForWeek === 'function' ? examForWeek(n) : '';
+  if (slug) {
+    ui.alert('🔓 ' + (EXAMS[slug] ? EXAMS[slug].label : slug) + ' פתוחה.\n\n' +
+             'כל תלמיד שייכנס עכשיו יגיע ישר לבחינה.\n' +
+             'מי שיש לו חריגה אישית בגיליון overrides יישאר בשבוע שלו.\n\n' +
+             'לסגירה — פתח כאן שוב את שבוע הלימוד.');
+    return;
+  }
   ui.alert('שבוע ' + n + ' פתוח.\n\n' +
            'תלמיד שהמסך שלו פתוח כרגע יעבור אליו ברענון הבא.\n' +
            'העבודה על השבוע הקודם נשמרה ולא נמחקה.');

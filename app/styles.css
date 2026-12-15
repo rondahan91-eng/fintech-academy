@@ -462,6 +462,31 @@ body.hl #code::selection { background: #3D6FE5; color: #FFFFFF; }
 }
 .unlock[hidden] { display: none; }
 
+/* ══ השלמת משתנים · שדרוג D3 ═════════════════════════════════════════
+   ⚠️ **‏position:fixed ולא absolute בתוך העורך.** העורך גולל, ויש לו
+      ‏overflow משלו — תיבה בתוכו הייתה נחתכת בשורות התחתונות.
+      המיקום נמדד ביחס לחלון ב-complete.js.
+   ⚠️ **‏z-index מעל פאנל אלעד.** התיבה נפתחת ליד הסמן, ושם בדיוק
+      יושב הפאנל במסכים צרים. */
+.ac {
+  position: fixed; z-index: 60;
+  min-width: 140px; max-width: 260px;
+  background: #16202C; border: 1px solid #2B3A4D;
+  border-radius: 10px; padding: 4px;
+  box-shadow: 0 14px 34px -10px rgba(0,0,0,.55);
+  /* ⚠️ **‏ltr isolate.** שמות המשתנים באנגלית, והמעטפת RTL — בלי
+     זה שם שמסתיים בקו תחתון היה נקרא עם הקו בצד השני. */
+  direction: ltr; unicode-bidi: isolate; text-align: left;
+}
+.ac[hidden] { display: none; }
+.ac-row {
+  padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  font: 400 13px var(--mono); color: #C9D6E8; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.ac-row.on { background: #2A3B52; color: #fff; }
+.ac-row:hover { background: #223144; }
+
 /* מודד כמה שורות מסך תופסת כל שורה לוגית אחרי שבירה. §2 קובע ששבירה
    מופעלת מתחת ל-1220, ולכן מונה שורות תמים היה מוצג לא מיושר. */
 .code-mirror {

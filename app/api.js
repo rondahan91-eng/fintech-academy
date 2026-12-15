@@ -20,7 +20,11 @@ let endpoint = (globalThis.FINTECH_ENDPOINT || '').trim();
 /** מחזיר true אם נמצאה כתובת **אחרת** מזו שבזיכרון. */
 async function refreshEndpoint() {
   try {
-    const url = new URL('config.js', document.baseURI).href;
+    // ⚠️ **ביחס לקובץ הזה ולא לדף.** ‏exam/index.html טוען את המודול
+    //    הזה מ-../app/, ו-document.baseURI שם הוא exam/ — החיפוש היה
+    //    הולך ל-exam/config.js שאינו קיים, והתיקון העצמי היה נכשל
+    //    בשקט בדיוק ביום הבחינה. ‏import.meta.url תמיד app/api.js.
+    const url = new URL('config.js', import.meta.url).href;
     const txt = await (await fetch(url, { cache: 'no-store' })).text();
     // ⚠️ הכתובת נשלפת מהטקסט ולא מ-eval: config.js שהוחלף בדף חסימה
     //    היה מריץ אצלנו קוד זר.
@@ -143,12 +147,23 @@ function transport(message) {
  * שנמנע מ-preflight.
  */
 export function saveOnExit(week, code) {
+  beacon('save', { week, code });
+}
+
+/**
+ * אותה שליחה, לכל פעולה. ‏exam/exam.js משתמש בה ל-examSave.
+ *
+ * ⛔ **הכתובת נקראת כאן ולא נחשפת.** ‏endpoint מתוקן מאליו אחרי פריסה
+ *    חדשה (ראה refreshEndpoint); מודול שהיה מייצא אותו היה מחזיק עותק
+ *    שקפא, ובדיוק הלשונית שנסגרת הייתה פונה לכתובת מתה.
+ */
+export function beacon(action, payload = {}) {
   if (!endpoint || !session.token) return;
   try {
     fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'save', token: session.token, week, code }),
+      body: JSON.stringify({ action, token: session.token, ...payload }),
       keepalive: true,
     });
   } catch { /* הדף נסגר. אין למי לדווח */ }

@@ -43,19 +43,55 @@ DOC_SETS = {
             ("exam-answers.md", "מחוון · מסמך מורה"),
         ],
     ),
+    # ⚠️ **בחינת התרגול היא קובץ נפרד לגמרי מהבחינה המסכמת.** אותו
+    #    מבנה, מספרים אחרים. קובץ משותף היה סיכון של חלוקת הבחינה
+    #    האמיתית לכיתה יום לפני.
+    "practice": (
+        "content/exam-practice",
+        [
+            ("exam.md", "בחינת הכנה"),
+            ("exam-answers.md", "מחוון · מסמך מורה"),
+        ],
+    ),
 }
 
 
 # ---------------------------------------------------------------- inline
 
 def _inline(text: str) -> str:
-    """עיצוב בתוך שורה. מריצים אחרי escape."""
+    """עיצוב בתוך שורה. מריצים אחרי escape.
+
+    ⛔ **גוש קוד מוחזק בצד, ואסור לבטל את זה.**
+
+    ‏2026-12-15: האפשרות `principal * annual_rate * years` בשאלת הריבית
+    הודפסה כ-"principal annual_rate years" — **שני סימני הכפל נעלמו
+    והאמצעי הפך לנטוי.** הסיבה: המרת ``code`` עטפה את הטקסט בתגית, אבל
+    הכוכביות נשארו בתוכה, ומעבר ה-*em* שרץ אחריה בלע אותן.
+
+    זו שאלה ששואלת בדיוק על הנוסחה, והתלמיד היה מקבל אותה בלי הכפל.
+    כל נוסחה עם שני סימני כפל נפגעה — בבחינה, במחוון ובכל תדריך שבועי
+    שבו מופיע ביטוי כזה.
+    """
     text = html.escape(text)
-    text = re.sub(r"`([^`]+)`", r'<code>\1</code>', text)
+
+    # ⚠️ **בתוך קוד אין מרקדאון.** מוציאים את גושי הקוד לפני כל מעבר
+    #    אחר ומחזירים אותם בסוף. הסמן נבחר כך שלא ייתכן בטקסט שעבר
+    #    escape — הוא מכיל תו שאינו שורד את html.escape.
+    spans: list[str] = []
+
+    def _stash(m: re.Match) -> str:
+        spans.append(m.group(1))
+        return f"\x00CODE{len(spans) - 1}\x00"
+
+    text = re.sub(r"`([^`]+)`", _stash, text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
-    return text
+
+    def _restore(m: re.Match) -> str:
+        return f"<code>{spans[int(m.group(1))]}</code>"
+
+    return re.sub(r"\x00CODE(\d+)\x00", _restore, text)
 
 
 def _row(line: str):

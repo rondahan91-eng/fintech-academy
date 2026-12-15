@@ -12,6 +12,7 @@ import { WEEKS, DEFAULT_WEEK } from './content.js';
 import { api, session, health, onHealthChange, saveOnExit, reportMachine,
          flushQueue, pending } from './api.js';
 import { highlight } from './highlight.js';
+import { enableCompletion } from './complete.js';
 
 // §16.2 — הכניסה אינה תפריט, היא המשך. בלי אסימון אין מסך עבודה.
 if (!session.token) location.replace('login.html');
@@ -449,19 +450,41 @@ function rankIndex(id) {
 //    ‏Math.max של השרת והמטמון — כלומר המטמון יכול היה רק להעלות
 //    דרגה, לעולם לא להוריד, ושום דבר לא כיבה את הצבע אחרי שנדלק.
 //    שדרוג שנדלק בטעות נשאר דלוק לנצח, גם אחרי שהשרת ענה D1.
+// ⚠️ **השלמת המשתנים נכבית כשהדרגה יורדת, בדיוק כמו הצבע.** אותו
+//    לקח: שדרוג שאי אפשר לכבות נשאר דלוק אצל מי שלא הגיע אליו.
+let acOff = null;
+
 function applyUpgrades(rank) {
   const fromServer = rank && rank.id;
   const level = fromServer ? rankIndex(rank.id) : rankIndex(store.get(UPGRADE_KEY));
   if (fromServer) store.set(UPGRADE_KEY, `D${level}`);
   setHighlight(level >= 2);
-  if (level >= 2) announceUnlock();
+  if (level >= 2) announceUnlock('D2', 'צבע קוד · נפתח בדרגה D2');
+
+  // D3 — השלמת שמות משתנים שהתלמיד עצמו כתב.
+  if (level >= 3 && !acOff) {
+    acOff = enableCompletion(el.code);
+    announceUnlock('D3', 'השלמת משתנים · נפתחה בדרגה D3');
+  } else if (level < 3 && acOff) {
+    acOff(); acOff = null;
+  }
 }
 
-// ההודעה מופיעה פעם אחת בלבד. אחרי שנראתה, הצבע מדבר בעד עצמו.
-function announceUnlock() {
-  if (!el.unlockPill || store.get(SEEN_KEY)) return;
-  store.set(SEEN_KEY, '1');
-  el.unlockPill.textContent = 'צבע קוד · נפתח בדרגה D2';
+// ההודעה מופיעה פעם אחת לכל שדרוג. אחרי שנראתה, הוא מדבר בעד עצמו.
+// ⚠️ **העברה מהמפתח הישן.** עד D3 הייתה הודעה אחת ומפתח אחד בלי
+//    סיומת. בלי השורה הזאת כל תלמיד ב-D2 היה רואה שוב "נפתח צבע קוד"
+//    שנפתח לו לפני שבועות.
+try {
+  if (localStorage.getItem(SEEN_KEY) && !localStorage.getItem(`${SEEN_KEY}.D2`)) {
+    localStorage.setItem(`${SEEN_KEY}.D2`, '1');
+  }
+} catch { /* אחסון חסום */ }
+
+function announceUnlock(which, text) {
+  const key = `${SEEN_KEY}.${which}`;
+  if (!el.unlockPill || store.get(key)) return;
+  store.set(key, '1');
+  el.unlockPill.textContent = text;
   el.unlockPill.hidden = false;
   setTimeout(() => { el.unlockPill.hidden = true; }, 12000);
 }
@@ -995,7 +1018,17 @@ function restoreChat(turns) {
 
 function applyState(state, { force = false } = {}) {
   if (!state) return false;
+
+  // ⛔ **שבוע בחינה מנתב החוצה, לפני כל דבר אחר.** הבחינה היא שבוע
+  //    כמו כל שבוע, ולכן אין כאן תפריט ואין בחירה — מי שהמורה פתח
+  //    לו בחינה מגיע אליה, ולא למסך העבודה עם משימה שאינה קיימת.
+  if (state.exam) { location.replace('../exam/'); return false; }
+
   showWallet(state.wallet);
+  // ⚠️ **קידום שנולד מבדיקת המורה מגיע עם מצב הכניסה ולא עם הגשה.**
+  //    ציון הבחינה נקבע כשהמורה בודק, ואין אז שום בקשה של התלמיד
+  //    שאפשר לתלות עליה את המסך הקופץ.
+  if (state.promotion) showPromotion(state.promotion);
   showExtension(state.extension);
   const localCode = store.get(STORE);
   if (state.code && (force || !localCode)) {

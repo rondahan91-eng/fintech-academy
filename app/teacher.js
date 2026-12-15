@@ -24,6 +24,20 @@ const token = {
   set(v) { try { v ? sessionStorage.setItem(TOKEN_KEY, v) : sessionStorage.removeItem(TOKEN_KEY); } catch { /* חסום */ } },
 };
 
+// ⛔ **הבחינות אינן ב-WEEKS, ולכן הן חייבות להופיע כאן במפורש.**
+//    ‏WEEKS נארז מ-content.js ומכיל שבועות לימוד בלבד; שבועות 98 ו-99
+//    חיים בשרת (ExamActions.gs · EXAM_WEEKS). בלי הרשימה הזאת הבחינה
+//    פשוט לא מופיעה בבורר, והדרך היחידה לפתוח אותה היא מהגיליון.
+//
+// ⚠️ **המספרים כאן חייבים להתאים ל-EXAM_WEEKS בשרת.** שינוי בצד אחד
+//    בלי השני ישלח את הכיתה לשבוע שאינו קיים.
+const EXAM_WEEKS = {
+  98: { title: 'בחינת הכנה · תרגול', note: 'תרגול. אינה מעלה דרגה.' },
+  99: { title: 'בחינה מסכמת · פרקים 1–7', note: 'ציון מעל 90 מעלה דרגה.' },
+};
+
+const isExamWeek = (n) => Object.hasOwn(EXAM_WEEKS, Number(n));
+
 let DATA = null;          // תשובת adminData האחרונה
 
 // ⚠️ **השבוע שאני מסתכל עליו, ולא השבוע שהכיתה עובדת עליו.** בלי זה
@@ -102,6 +116,18 @@ function fillViewSelect() {
     o.textContent = `שבוע ${n} · ${WEEKS[n].title}`;
     sel.append(o);
   });
+  // ⚠️ **גם הבחינות, אחרת אי אפשר לראות מי הגיש.** ‏doAdminData מסנן
+  //    הגשות לפי מספר השבוע, והבחינה כותבת שורה ל-submissions עם 98/99.
+  const group = document.createElement('optgroup');
+  group.label = '— בחינות —';
+  Object.keys(EXAM_WEEKS).map(Number).sort((a, b) => a - b).forEach((n) => {
+    const o = document.createElement('option');
+    o.value = String(n);
+    o.textContent = EXAM_WEEKS[n].title;
+    group.append(o);
+  });
+  sel.append(group);
+
   sel.value = String(viewWeek);
   sel.addEventListener('change', () => {
     viewWeek = Number(sel.value) || 0;
@@ -119,25 +145,68 @@ function fillWeekSelect(active) {
     if (n === Number(active)) o.selected = true;
     sel.append(o);
   });
-  if (!WEEKS[active]) {
+
+  // ⚠️ **בקבוצה נפרדת בתחתית הרשימה.** בחינה אינה שבוע לימוד, ופתיחה
+  //    שלה בטעות היא בחינה שכל הכיתה רואה. הפרדה ויזואלית היא מה
+  //    שמונע גלילה מהירה שנוחתת על 99.
+  const group = document.createElement('optgroup');
+  group.label = '— בחינות —';
+  Object.keys(EXAM_WEEKS).map(Number).sort((a, b) => a - b).forEach((n) => {
+    const o = document.createElement('option');
+    o.value = String(n);
+    o.textContent = EXAM_WEEKS[n].title;
+    if (n === Number(active)) o.selected = true;
+    group.append(o);
+  });
+  sel.append(group);
+
+  if (!WEEKS[active] && !isExamWeek(active)) {
     const o = document.createElement('option');
     o.value = String(active);
     o.textContent = `שבוע ${active} · לא ארוז באפליקציה`;
     o.selected = true;
     sel.prepend(o);
   }
+  // ⚠️ **‏onchange ולא addEventListener.** ‏fillWeekSelect נקרא בכל
+  //    רענון נתונים; הוספה הייתה צוברת מאזין חדש בכל פעם.
+  sel.onchange = paintWeekNote;
+  paintWeekNote();
+}
+
+/** מה ייפתח, במילים. נקרא גם בשינוי הבורר וגם בטעינה. */
+function paintWeekNote() {
+  const n = Number($('week-select').value);
+  const btn = $('btn-week');
+  const exam = EXAM_WEEKS[n];
+  btn.textContent = exam ? 'פתח בחינה לכיתה' : 'פתח שבוע לכיתה';
+  btn.classList.toggle('danger', !!exam);
+  $('week-msg').textContent = exam ? `${exam.title} · ${exam.note}` : '';
 }
 
 $('btn-week').addEventListener('click', async () => {
   const n = Number($('week-select').value);
   const open = DATA.students.filter((s) => !s.override).length;
-  if (!confirm(`לפתוח את שבוע ${n} ל-${open} תלמידים?\n\n` +
-               'מי שהמסך שלו פתוח יעבור אליו ברענון הבא. ' +
-               'העבודה על השבוע הקודם נשמרת.')) return;
+  const exam = EXAM_WEEKS[n];
+
+  // ⛔ **אישור אחר לבחינה, ובכוונה.** "לפתוח את שבוע 99?" לא אומר
+  //    למורה שכל הכיתה עומדת להיכנס לבחינה ברענון הבא.
+  const ask = exam
+    ? `לפתוח את ${exam.title} ל-${open} תלמידים?\n\n` +
+      'כל תלמיד שייכנס מעכשיו יגיע ישר לבחינה, ' +
+      'ומי שהמסך שלו פתוח יעבור אליה ברענון הבא.\n\n' +
+      'מי שיש לו שבוע אישי יישאר בשבוע שלו.\n' +
+      'לסגירה — פתח כאן שוב שבוע לימוד.'
+    : `לפתוח את שבוע ${n} ל-${open} תלמידים?\n\n` +
+      'מי שהמסך שלו פתוח יעבור אליו ברענון הבא. ' +
+      'העבודה על השבוע הקודם נשמרת.';
+  if (!confirm(ask)) return;
+
   $('btn-week').disabled = true;
   try {
     await call('adminSetWeek', { token: token.get(), week: n });
-    $('week-msg').textContent = `שבוע ${n} פתוח.`;
+    $('week-msg').textContent = exam
+      ? `🔓 ${exam.title} פתוחה.`
+      : `שבוע ${n} פתוח.`;
     await loadData();
   } catch (err) {
     $('week-msg').textContent = err.message;

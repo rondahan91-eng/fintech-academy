@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בחינה · FinTech Academy</title>
+<link rel="stylesheet" href="exam.css">
+
+<!-- ⛔ **אין כאן שאלות, ואין להוסיף.** הדף הזה מוגש מ-GitHub Pages
+     ציבורי. שאלה שתיכנס לכאן, או לכל קובץ שהדף טוען, היא שאלה שכל
+     תלמיד קורא יום לפני דרך "הצג מקור". השאלות מגיעות מהשרת אחרי
+     הזדהות וכששבוע הבחינה פתוח. ראה server/ExamActions.gs. -->
+
+<!-- ⛔ **אין כאן מסך כניסה, ואין להחזיר אותו.** התלמיד נכנס למערכת
+     הקורס ומגיע לכאן עם אותו אסימון. כניסה שנייה הייתה אומרת לתלמיד
+     להקליד את הקוד שלו פעמיים באותו בוקר — ובדיוק בבוקר שבו הוא
+     לחוץ ממילא. ‏exam.js מנתב ל-../app/login.html אם אין אסימון. -->
+</head>
+<body>
+
+<!-- ══ המתנה · הבחינה טרם נפתחה ════════════════════════════════════
+     ⚠️ **מסך נפרד ולא שגיאה.** תלמיד שמגיע לכתובת לפני שהמורה פתח
+     את הבחינה צריך לראות "עוד לא נפתחה", לא דף ריק ולא אדום. -->
+<main class="center-page" id="view-wait" hidden>
+  <div class="card center">
+    <div class="big-icon">⏳</div>
+    <h2>הבחינה עוד לא נפתחה</h2>
+    <p id="wait-who" class="muted"></p>
+    <p class="muted">חכה להוראה של המורה ואז לחץ "בדוק שוב".</p>
+    <button class="btn primary" id="wait-retry" type="button">בדוק שוב</button>
+    <div class="login-error" id="wait-err" role="alert"></div>
+  </div>
+</main>
+
+<!-- ══ הבחינה ══════════════════════════════════════════════════════ -->
+<div id="view-exam" hidden>
+  <header class="topbar">
+    <span class="brand">FinTech Academy</span>
+    <span class="sep"></span>
+    <span class="tb" id="t-title">בחינה</span>
+    <span class="sep"></span>
+    <span class="tb" id="t-name"></span>
+
+    <div class="nav">
+      <!-- ⚠️ מצב השמירה גלוי כל הזמן. תלמיד שלא יודע אם עבודתו
+           נשמרה הוא תלמיד שלא מרוכז בבחינה. -->
+      <span class="tb save" id="t-save" role="status">נשמר</span>
+      <span class="tb num" id="t-progress">0 / 0</span>
+      <button class="btn primary" id="submit-top" type="button">הגשה</button>
+    </div>
+  </header>
+
+  <!-- ══ ציר ההתקדמות ════════════════════════════════════════════
+       ⚠️ **לחיץ, וזה לא קישוט.** הציר הוא גם "כמה נשאר" וגם הדרך
+       לחזור לשאלה שדילגת עליה — בלי מפה צדדית ובלי גלילה. -->
+  <div class="progress" aria-label="התקדמות בבחינה">
+    <div class="bar"><i id="bar-fill"></i></div>
+    <div class="track" id="track"></div>
+  </div>
+
+  <!-- שאלה אחת. ‏exam.js מחליף את התוכן כאן ואינו מוסיף לו. -->
+  <main class="stage" id="stage"></main>
+
+  <!-- ══ מעבר ════════════════════════════════════════════════════
+       ⛔ **אין חסימה על "הבאה".** מותר לעבור בלי לענות, לכל כיוון. -->
+  <nav class="navbar">
+    <button class="btn ghost" id="nav-prev" type="button">← הקודמת</button>
+    <span class="tb num" id="t-pos">1 / 1</span>
+    <button class="btn primary" id="nav-next" type="button">הבאה →</button>
+    <button class="btn primary" id="nav-submit" type="button" hidden>הגשת הבחינה</button>
+  </nav>
+</div>
+
+<!-- ══ הוגש · ציון ומשוב ═══════════════════════════════════════════
+     ⚠️ **זה המסך היחיד שנגלל, ובכוונה.** הבחינה עצמה היא שאלה אחת
+     בלי גלילה; דף המשוב הוא דף חזרה, והתלמיד אמור לרוץ עליו. -->
+<main class="done-page" id="view-done" hidden>
+  <div class="done-wrap">
+    <div class="card center">
+      <div class="big-icon ok">✓</div>
+      <h2>הבחינה נשלחה</h2>
+      <p class="muted" id="done-detail"></p>
+      <div class="score" id="done-score" hidden></div>
+    </div>
+    <section class="review" id="done-review" hidden></section>
+    <p class="muted small center-text">אפשר לסגור את הדף. אם צריך לפתוח
+      את הבחינה מחדש — קרא למורה.</p>
+  </div>
+</main>
+
+<!-- ⚠️ **‏config.js של המערכת, לא של הבחינה.** כתובת אחת לכל הקורס.
+     תג רגיל ולא מודול — היעדרו הוא 404 בקונסולה, לא מודול שמת בשקט
+     לפני שנרשם מאזין אחד. -->
+<script src="../app/config.js"></script>
+<script type="module" src="exam.js"></script>
+</body>
+</html>

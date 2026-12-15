@@ -1,0 +1,117 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>בחינת הכנה · פרקים 1–7</title><style>
+:root { --ink:#1a1a1a; --muted:#5a5a5a; --line:#d8d8d8; --accent:#1e5aa8;
+        --soft:#f4f6f9; --warn:#fff8e6; --warn-line:#e0a800; }
+* { box-sizing:border-box; }
+body { direction:rtl; font-family:"Segoe UI","Arial",sans-serif;
+       color:var(--ink); line-height:1.65; max-width:19cm;
+       margin:0 auto; padding:1.5cm 1.2cm; font-size:11.5pt; }
+h1 { font-size:22pt; border-bottom:3px solid var(--accent); padding-bottom:.3em;
+     margin:0 0 .6em; }
+h2 { font-size:15pt; color:var(--accent); margin:1.6em 0 .5em;
+     border-bottom:1px solid var(--line); padding-bottom:.2em; }
+h3 { font-size:12.5pt; margin:1.2em 0 .4em; }
+h4 { font-size:11.5pt; color:var(--muted); margin:1em 0 .3em; }
+p { margin:.5em 0; }
+ul,ol { margin:.5em 0; padding-inline-start:1.5em; }
+li { margin:.25em 0; }
+code { direction:ltr; unicode-bidi:embed; font-family:Consolas,monospace;
+       background:var(--soft); padding:.1em .35em; border-radius:3px;
+       font-size:.9em; }
+pre { direction:ltr; text-align:left; background:var(--soft);
+      border:1px solid var(--line); border-inline-start:3px solid var(--accent);
+      padding:.7em .9em; border-radius:4px; overflow-x:auto; }
+pre code { background:none; padding:0; }
+table { border-collapse:collapse; width:100%; margin:.8em 0; font-size:10.5pt; }
+th,td { border:1px solid var(--line); padding:.45em .6em; text-align:right;
+        vertical-align:top; }
+th { background:var(--soft); font-weight:600; }
+tr:nth-child(even) td { background:#fafbfc; }
+blockquote { background:var(--warn); border-inline-start:4px solid var(--warn-line);
+             margin:.9em 0; padding:.6em .9em; border-radius:0 4px 4px 0; }
+blockquote p { margin:.3em 0; }
+hr { border:none; border-top:1px solid var(--line); margin:1.6em 0; }
+a { color:var(--accent); }
+.box { display:inline-block; width:.95em; height:.95em; border:1.5px solid var(--muted);
+       border-radius:2px; margin-inline-end:.5em; vertical-align:-2px;
+       text-align:center; line-height:.9em; font-size:.8em; }
+.checklist { list-style:none; padding-inline-start:.2em; }
+.doc-head { color:var(--muted); font-size:10pt; margin-bottom:1.5em;
+            padding-bottom:.6em; border-bottom:1px solid var(--line); }
+.section-label { background:var(--accent); color:#fff; display:inline-block;
+                 padding:.25em .9em; border-radius:3px; font-size:10pt;
+                 margin:2.5em 0 .8em; }
+@media print {
+  body { padding:0; max-width:none; font-size:10.5pt; }
+  @page { margin:1.6cm 1.4cm; }
+  h1,h2,h3 { break-after:avoid; }
+  table,blockquote,pre { break-inside:avoid; }
+  .page-break { break-before:page; }
+  a { color:var(--ink); text-decoration:none; }
+}
+</style></head><body><div class="doc-head">FinTech Academy · בחינת הכנה</div><h1>בחינת הכנה · פרקים 1–7</h1>
+<p><strong>FinTech Academy · תכנות פייתון · כיתה י&#x27;</strong></p>
+<p>שם: ____________________    כיתה: ______    תאריך: ____________</p>
+<hr>
+<h2>הוראות</h2>
+<ul><li><strong>זו בחינת תרגול.</strong> המבנה, מספר השאלות, חלוקת הנקודות ורמת הקושי זהים לבחינה המסכמת. הנושאים אותם נושאים — המספרים והמקרים שונים.</li><li>משך הבחינה: <strong>60 דקות</strong>. כדאי לתרגל אותה בזמן, כדי לדעת איפה אתה עומד.</li><li>הבחינה בשני חלקים: <strong>חלק א&#x27;</strong> — 10 שאלות אמריקאיות, 6 נקודות לשאלה. <strong>חלק ב&#x27;</strong> — 5 שאלות פתוחות, 8 נקודות לשאלה.</li><li>סך הכול 100 נקודות.</li><li>בשאלות האמריקאיות יש <strong>תשובה נכונה אחת בלבד</strong>. סמן אותה בטבלת התשובות שבסוף.</li><li>בשאלות הפתוחות <strong>כתוב קוד תקין</strong> — שמות משתנים באנגלית, כמו בעבודה בבנק. שגיאת כתיב קטנה לא תוריד נקודות; חישוב שגוי כן.</li><li>בשאלה פתוחה שמבקשת גם תוצאה — <strong>רשום את התוצאה</strong>. קוד נכון בלי התוצאה אינו תשובה מלאה.</li><li>אין צורך ב-<code>if</code>, בלולאות וברשימות. לא למדנו אותם, ואין שאלה שדורשת אותם.</li><li>מותר להשתמש במחשבון.</li></ul>
+<hr>
+<h1>חלק א&#x27; · שאלות אמריקאיות</h1>
+<h2>פרק 1 · יום ראשון בבנק</h2>
+<p><strong>1.</strong> מהו הברוטו בתלוש משכורת?</p>
+<ul><li><strong>א.</strong> מה שנשאר אחרי ניכויי החובה</li><li><strong>ב.</strong> סכום מס ההכנסה</li><li><strong>ג.</strong> השכר לפני ניכויים</li><li><strong>ד.</strong> הסכום שהועבר בפועל לחשבון הבנק</li></ul>
+<p><strong>2.</strong> תלמיד כתב שורה שבה שכח את הסוגר הסוגר: <code>print(&quot;עמלה: 32&quot;</code>. מה יקרה כשהוא ילחץ &quot;הרצה&quot;?</p>
+<ul><li><strong>א.</strong> השורה תודפס בלי הסוגריים</li><li><strong>ב.</strong> התוכנית כולה לא תרוץ, ותוצג שגיאת תחביר</li><li><strong>ג.</strong> יודפס <code>עמלה:</code> והשאר יושמט</li><li><strong>ד.</strong> התוכנית תדלג על השורה הזאת ותמשיך לשורה הבאה</li></ul>
+<hr>
+<h2>פרק 2 · מודול הליבה</h2>
+<p><strong>3.</strong> איזו מהפעולות הבאות <strong>מחזירה ערך</strong> שאפשר להדפיס?</p>
+<ul><li><strong>א.</strong> <code>ruth.deposit(650)</code></li><li><strong>ב.</strong> <code>ruth.withdraw(200)</code></li><li><strong>ג.</strong> <code>ruth.transfer_to(amir, 120)</code></li><li><strong>ד.</strong> <code>ruth.is_overdrawn()</code></li></ul>
+<p><strong>4.</strong> חשבונו של עמיר נפתח ביתרה 300. רות העבירה אליו 120, ואחר כך הוא משך 1500. מה יחזירו <code>amir.balance()</code> ו-<code>amir.is_overdrawn()</code>?</p>
+<ul><li><strong>א.</strong> ‎420 ו-<code>False</code></li><li><strong>ב.</strong> ‎-1080 ו-<code>False</code></li><li><strong>ג.</strong> ‎-1080 ו-<code>True</code></li><li><strong>ד.</strong> ‎-1200 ו-<code>True</code></li></ul>
+<hr>
+<h2>פרק 3 · תיק לקוח</h2>
+<p><strong>5.</strong> מספר הטלפון של לקוח הוא <code>0501234567</code>. למה הוא נשמר כמחרוזת ולא כמספר?</p>
+<ul><li><strong>א.</strong> כי מחרוזות תופסות פחות מקום בזיכרון</li><li><strong>ב.</strong> כי כמספר האפס המוביל נעלם, ומתקבל ‎501234567</li><li><strong>ג.</strong> כי מספר הטלפון ארוך מדי בשביל <code>int</code></li><li><strong>ד.</strong> כי אסור בפייתון לשמור מספר שמתחיל באפס</li></ul>
+<hr>
+<h2>פרק 4 · מחשבון המשכורת</h2>
+<p><strong>6.</strong> הנטו הוא הברוטו פחות סך הניכויים. איזה ביטוי מחשב אותו <strong>נכון</strong>?</p>
+<ul><li><strong>א.</strong> <code>gross_salary - (income_tax + national_insurance)</code></li><li><strong>ב.</strong> <code>gross_salary - income_tax + national_insurance</code></li><li><strong>ג.</strong> <code>(gross_salary - income_tax) * national_insurance</code></li><li><strong>ד.</strong> <code>gross_salary - income_tax * national_insurance</code></li></ul>
+<hr>
+<h2>פרק 5 · מחשבון הפריסה</h2>
+<p><strong>7.</strong> כמה הם <code>7230 % 7</code>?</p>
+<ul><li><strong>א.</strong> ‎1032</li><li><strong>ב.</strong> ‎7</li><li><strong>ג.</strong> ‎6</li><li><strong>ד.</strong> ‎0.86</li></ul>
+<p><strong>8.</strong> מהן התוצאות של <code>5500 // 6</code> ושל <code>round(5500 / 6)</code>?</p>
+<ul><li><strong>א.</strong> שניהם 916</li><li><strong>ב.</strong> שניהם 917</li><li><strong>ג.</strong> ‎917 ו-916</li><li><strong>ד.</strong> ‎916 ו-917</li></ul>
+<hr>
+<h2>פרק 6 · מחשבון הריבית</h2>
+<p><strong>9.</strong> הקרן שמורה ב-<code>principal</code>, הריבית השנתית ב-<code>annual_rate</code> ומספר השנים ב-<code>years</code>. איזו שורה מחשבת את <strong>הריבית הפשוטה</strong>?</p>
+<ul><li><strong>א.</strong> <code>principal * annual_rate * years</code></li><li><strong>ב.</strong> <code>pow(1 + annual_rate, years) * principal</code></li><li><strong>ג.</strong> <code>principal + annual_rate * years</code></li><li><strong>ד.</strong> <code>pow(annual_rate, years) * principal</code></li></ul>
+<hr>
+<h2>פרק 7 · טופס בקשת הלוואה</h2>
+<p><strong>10.</strong> לקוח מבקש הלוואה של 9,000 ש&quot;ח לשמונה חודשים, והכנסתו 3,600 ש&quot;ח. הבנק מאשר החזר חודשי של עד שליש מההכנסה, בשקלים שלמים. לפי הקוד שלמדנו — מה יהיו ההחזר המאושר, מספר התשלומים המלאים והתשלום האחרון?</p>
+<ul><li><strong>א.</strong> ‎1125, ‎8 תשלומים ועוד 0</li><li><strong>ב.</strong> ‎1200, ‎7 תשלומים ועוד 600</li><li><strong>ג.</strong> ‎1200, ‎8 תשלומים ועוד 0</li><li><strong>ד.</strong> ‎1200.0, ‎7 תשלומים ועוד 600</li></ul>
+<hr>
+<h1>חלק ב&#x27; · שאלות פתוחות</h1>
+<h2>פרק 1 · יום ראשון בבנק</h2>
+<p><strong>11.</strong> <em>(8 נק&#x27;)</em> נסח <strong>אלגוריתם מילולי</strong> בן ארבעה שלבים לחישוב התשלום החודשי בפריסה, כשנתונים סכום הרכישה ומספר התשלומים.</p>
+<p>בנוסף, הגדר ארבעה משתנים לתיק לקוח חדש וציין ליד כל אחד את <strong>טיפוס הנתונים</strong> שלו: שם הלקוחה, מספר החשבון <code>0077104</code>, הגיל 16 והאם החשבון פעיל (לא).</p>
+<hr>
+<h2>פרק 2 · מודול הליבה</h2>
+<p><strong>12.</strong> <em>(8 נק&#x27;)</em> כתוב את הקוד שפותח חשבון על שם <code>רות אבני</code> ביתרה 1800 וחשבון על שם <code>עמיר דגן</code> ביתרה 300, מעביר 120 ש&quot;ח מרות לעמיר, ומדפיס את היתרה של שניהם.</p>
+<p>הסבר במשפט אחד למה <strong>לא</strong> נכון פשוט להדפיס <code>print(&quot;יתרת רות: 1680&quot;)</code>.</p>
+<hr>
+<h2>פרק 4 · מחשבון המשכורת</h2>
+<p><strong>13.</strong> <em>(8 נק&#x27;)</em> ברוטו 9,500 ש&quot;ח, מס הכנסה 12%, ביטוח לאומי 3%.</p>
+<p>כתוב את הקוד שמחשב את שני הניכויים ואת הנטו, <strong>ורשום את שלוש התוצאות</strong>. הסבר למה בחישוב הנטו חייבים סוגריים סביב סכום הניכויים.</p>
+<hr>
+<h2>פרק 5 · מחשבון הפריסה</h2>
+<p><strong>14.</strong> <em>(8 נק&#x27;)</em> תלמיד כתב <code>payment = round(purchase_amount / payments_count)</code> במקום <code>//</code>, והבדיקות עברו.</p>
+<p>הסבר למה הפתרון שלו בכל זאת שגוי, והדגם זאת <strong>במספרים</strong> על רכישה של 5,500 ש&quot;ח בשישה תשלומים.</p>
+<hr>
+<h2>פרקים 6–7 · ריבית וטופס</h2>
+<p><strong>15.</strong> <em>(8 נק&#x27;)</em> קרן של 8,000 ש&quot;ח, ריבית שנתית 4%, שלוש שנים. כתוב את החישוב של הסכום הכולל בריבית דריבית <strong>ורשום את התוצאה</strong>, והסבר במשפט אחד למה הנוסחה היא <code>pow(1 + annual_rate, years)</code> ולא <code>pow(annual_rate, years)</code>.</p>
+<p>בנוסף, כתוב שתי שורות שקולטות מהלקוח את הכנסתו החודשית ואת מספר התשלומים המבוקש, והסבר במשפט אחד למה דרושה המרה.</p>
+<hr>
+<h1>טבלת תשובות · חלק א&#x27;</h1>
+<p>מלא כאן את האות של התשובה הנכונה.</p>
+<table><thead><tr><th>שאלה</th><th>תשובה</th><th>שאלה</th><th>תשובה</th></tr></thead><tbody><tr><td>1</td><td></td><td>6</td><td></td></tr><tr><td>2</td><td></td><td>7</td><td></td></tr><tr><td>3</td><td></td><td>8</td><td></td></tr><tr><td>4</td><td></td><td>9</td><td></td></tr><tr><td>5</td><td></td><td>10</td><td></td></tr></tbody></table>
+<p><strong>בהצלחה.</strong></p></body></html>
