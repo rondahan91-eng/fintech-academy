@@ -1550,78 +1550,36 @@ export const WEEKS = {
     "title": "טופס בקשת הלוואה",
     "xp": "500",
     "requirements": [],
-    "taskHtml": "<p>עד היום כל הנתונים היו כתובים בקוד שלך. <b>מהיום התוכנית מקבלת אותם מבחוץ</b> — ואותה תוכנית בדיוק תיתן תשובה אחרת לכל לקוח.</p>\n<p>זה ההבדל בין מחשבון שכתבת לעצמך לבין כלי שאפשר לתת לפקיד בסניף.</p>\n<h2>איך קלט עובד כאן</h2>\n<p>הפונקציה <code>input()</code> קוראת <b>שורה אחת</b> ממה שהוקלד. בלוח התוצאות למטה יש טאב <b>קלט</b> — שם יושבות השורות שהתוכנית שלך תקרא, אחת לכל <code>input()</code>, לפי הסדר.</p>\n<p>הקלט של הבקשה שלפניך:</p>\n<pre dir=\"ltr\">דנה לוי\n4200\n15000\n10\n1</pre>\n<p><b>תוכל לשנות אותו ולהריץ שוב.</b> זה בדיוק מה שהופך את זה לכלי: לקוח אחר, אותה תוכנית, תשובה אחרת. ⚠️ <b>הבדיקות תמיד רצות על הקלט שלמעלה</b>, גם אם שינית — אחרת כל ניסוי שלך היה מפיל אותן.</p>\n<h2>המלכודת של השבוע</h2>\n<p><code>input()</code> מחזיר <b>תמיד מחרוזת</b>. גם כשהוקלד מספר.</p>\n<p>תריץ את שתי השורות האלה לבד, עם <code>5</code> בקלט, ותראה מה יוצא:</p>\n<pre dir=\"ltr\">x = input()\nprint(x + x)</pre>\n<p>קיבלת <code>55</code> ולא <code>10</code>. ‏<code>+</code> על שתי מחרוזות <b>מדביק</b> אותן; הוא לא מחבר. כדי לחשב צריך להמיר:</p>\n<table><tr><th>הפונקציה</th><th>ממירה ל</th><th>דוגמה</th></tr>\n<tr><td><code>int()</code></td><td>מספר שלם</td><td><code>int(\"15000\")</code></td></tr>\n<tr><td><code>float()</code></td><td>מספר עשרוני</td><td><code>float(\"3.5\")</code></td></tr>\n<tr><td><code>str()</code></td><td>מחרוזת</td><td><code>str(1400)</code></td></tr>\n<tr><td><code>bool()</code></td><td>אמת או שקר</td><td><code>bool(0)</code></td></tr>\n</table>\n<p>⚠️ <b>‏<code>bool</code> של מחרוזת כמעט תמיד <code>True</code>.</b> ‏<code>bool(\"לא\")</code> הוא <code>True</code>, ו-<code>bool(\"0\")</code> גם הוא <code>True</code> — כי שתיהן מחרוזות שאינן ריקות. רק <code>bool(0)</code> על <b>המספר</b> אפס הוא <code>False</code>. זו הסיבה שממירים קודם ל-<code>int</code>.</p>\n<h2>חלק א' — קליטת הבקשה</h2>\n<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p>חמש שורות קלט, לפי הסדר. <b>כל אחת נכנסת למשתנה, ושלוש מהן צריכות המרה.</b></p>\n<table><tr><th>שם המשתנה</th><th>מה הוא מייצג</th><th>הטיפוס שהוא צריך להיות</th></tr>\n<tr><td><b>1 ·</b> <code>name</code></td><td>שם הלקוחה</td><td>מחרוזת, כפי שהתקבלה</td></tr>\n<tr><td><b>2 ·</b> <code>income</code></td><td>ההכנסה החודשית</td><td>מספר שלם</td></tr>\n<tr><td><b>3 ·</b> <code>amount</code></td><td>הסכום המבוקש</td><td>מספר שלם</td></tr>\n<tr><td><b>4 ·</b> <code>months</code></td><td>מספר התשלומים המבוקש</td><td>מספר שלם</td></tr>\n<tr><td><b>5 ·</b> <code>has_account</code></td><td>האם היא כבר לקוחה שלנו</td><td>אמת או שקר</td></tr>\n</table>\n<p>ואז <b>שורת פתיחה אחת</b>, שמדביקה טקסט לשם:</p>\n<pre dir=\"ltr\">שלום דנה לוי, קיבלנו את הבקשה.</pre>\n</div>\n<p>⚠️ <b>‏<code>has_account</code> מגיע כ-<code>\"1\"</code> או <code>\"0\"</code>.</b> שתי המרות, לא אחת — קודם למספר, ואז לאמת או שקר. אם תמיר ישירות למחרוזת תקבל <code>True</code> בשני המקרים, ולקוח חדש יירשם כוותיק.</p>\n<h2>חלק ב' — ההחזר המבוקש</h2>\n<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<table><tr><th>שם המשתנה</th><th>מה הוא מייצג</th><th>איך מחשבים</th></tr>\n<tr><td><code>monthly</code></td><td>כמה הלקוחה מבקשת לשלם בחודש</td><td>הסכום חלקי מספר התשלומים</td></tr>\n</table>\n</div>\n<h2>חלק ג' — הכלל של הבנק ⭐</h2>\n<p><b>הבנק לא מאשר החזר חודשי שגדול משליש מההכנסה.</b> זה לא קפריזה: לקוח שמחזיר יותר מזה נקלע לחובות, וזו גם דרישה של הרגולטור.</p>\n<p>ההכנסה כאן היא 4,200. <b>תחשב בראש כמה זה שליש, ותשווה למה שהיא ביקשה לשלם.</b> הבקשה לא תאושר כפי שהיא.</p>\n<p>מה שקורה בבנק אמיתי הוא לא דחייה — <b>אלא פריסה ארוכה יותר.</b> אם היא יכולה לשלם רק את המקסימום המותר, פשוט צריך יותר תשלומים.</p>\n<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<table><tr><th>שם המשתנה</th><th>מה הוא מייצג</th><th>איך מחשבים</th></tr>\n<tr><td><b>1 ·</b> <code>max_monthly</code></td><td>ההחזר הגבוה ביותר שמותר לה</td><td>שליש מההכנסה, <b>בשקלים שלמים</b></td></tr>\n<tr><td><b>2 ·</b> <code>approved_monthly</code></td><td>ההחזר שייקבע בפועל</td><td>הקטן מבין <code>monthly</code> ל-<code>max_monthly</code></td></tr>\n<tr><td><b>3 ·</b> <code>real_months</code></td><td>כמה תשלומים מלאים יידרשו</td><td>הסכום <b>מנה שלמה</b> <code>approved_monthly</code></td></tr>\n<tr><td><b>4 ·</b> <code>last_payment</code></td><td>מה יישאר לתשלום האחרון</td><td>הסכום <b>שארית</b> <code>approved_monthly</code></td></tr>\n</table>\n</div>\n<p>⚠️ <b>אין <code>if</code> השבוע.</b> \"אם ההחזר גדול מהמותר אז…\" הוא בדיוק מה ש-<code>min</code> עושה בשורה אחת — ראה שבוע 6.</p>\n<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p><b>שלוש שורות פלט, בסדר הזה:</b></p>\n<table><tr><th>מה מדפיסים</th><th>התווית</th></tr>\n<tr><td><code>monthly</code></td><td><code>החזר מבוקש:</code></td></tr>\n<tr><td><code>approved_monthly</code></td><td><code>החזר מאושר:</code></td></tr>\n<tr><td><code>real_months</code> ו-<code>last_payment</code></td><td><code>פריסה:</code> ואחריהם שני המספרים</td></tr>\n</table>\n</div>\n<p><b>שורת הפריסה נראית כך:</b></p>\n<pre dir=\"ltr\">פריסה: 10 תשלומים ועוד 1000</pre>\n<h2>מה נבדק</h2>\n<ul>\n<li>עשרת המשתנים קיימים, בשמות המדויקים</li>\n<li><b>הטיפוסים נכונים</b> — ‏<code>income</code>, <code>amount</code> ו-<code>months</code> הם מספרים שלמים, ‏<code>has_account</code> הוא אמת או שקר, ו-<code>name</code> נשאר מחרוזת</li>\n<li><code>approved_monthly</code> אינו גדול מ-<code>max_monthly</code></li>\n<li><code>real_months</code> כפול <code>approved_monthly</code>, ועוד <code>last_payment</code>, מחזירים בדיוק את הסכום המבוקש</li>\n<li>ארבע שורות הפלט מודפסות</li>\n</ul>\n<h2>מותר להיעזר</h2>\n<ul>\n<li><b>באלעד</b> — במיוחד על מה שחוזר ממנו <code>input()</code>, ועל למה יש כלל כזה בבנק</li>\n<li><b>בשינוי הקלט והרצה חוזרת.</b> נסה הכנסה של 9,000 במקום 4,200 ותראה מה קורה לפריסה. זו הדרך הכי מהירה להבין מה בדיוק <code>min</code> עושה כאן</li>\n</ul>\n<p><b>אין תנאים ואין לולאות השבוע.</b></p>",
+    "taskHtml": "<p>הנתונים כבר לא כתובים בקוד. הם מגיעים מטאב <b>קלט</b> שבלוח התוצאות — שורה אחת לכל <code>input()</code>, לפי הסדר.</p>\n<p>הבקשה שלפניך:</p>\n<pre dir=\"ltr\">דנה לוי\n4200\n15000\n10\n1</pre>\n<p><b>תוכל לשנות את הקלט ולהריץ שוב</b> — זה בדיוק מה שהופך את זה לכלי. ⚠️ <b>הבדיקות תמיד רצות על הקלט שלמעלה</b>, גם אם שינית.</p>\n<h2>חלק א' — קליטת הבקשה</h2>\n<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p><b>קלוט חמש שורות, בסדר הזה בדיוק:</b></p>\n<p><b>1.</b> צור משתנה בשם <code>name</code> שקולט שורה מהלקוחה ושומר אותה <b>כפי שהתקבלה</b>, בלי המרה. הוא מחזיק את שמה.</p>\n<p><b>2.</b> צור משתנה בשם <code>income</code> שקולט שורה מהלקוחה וממיר אותה ל<b>מספר שלם</b>. הוא מחזיק את ההכנסה החודשית.</p>\n<p><b>3.</b> צור משתנה בשם <code>amount</code> שקולט שורה מהלקוחה וממיר אותה ל<b>מספר שלם</b>. הוא מחזיק את הסכום המבוקש.</p>\n<p><b>4.</b> צור משתנה בשם <code>months</code> שקולט שורה מהלקוחה וממיר אותה ל<b>מספר שלם</b>. הוא מחזיק את מספר התשלומים המבוקש.</p>\n<p><b>5.</b> צור משתנה בשם <code>has_account</code> שקולט שורה מהלקוחה, ממיר אותה ל<b>מספר שלם</b>, ואז ממיר את התוצאה ל<b>אמת או שקר</b>. הוא מחזיק את התשובה לשאלה אם היא כבר לקוחה שלנו. <b>שתי המרות, לא אחת.</b></p>\n<p><b>6.</b> הדפס <b>שורת פתיחה אחת</b> שמדביקה את <code>name</code> לטקסט, כך:</p>\n<pre dir=\"ltr\">שלום דנה לוי, קיבלנו את הבקשה.</pre>\n</div>\n<h2>חלק ב' — ההחזר המבוקש</h2>\n<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p>צור משתנה בשם <code>monthly</code> שמחשב את <code>amount</code> <b>חלקי</b> <code>months</code>. הוא מחזיק כמה הלקוחה מבקשת לשלם בכל חודש.</p>\n</div>\n<h2>חלק ג' — הכלל של הבנק ⭐</h2>\n<p><b>הבנק לא מאשר החזר חודשי שגדול משליש מההכנסה.</b> ההכנסה כאן 4,200 — תחשב בראש כמה זה שליש, ותשווה למה שהיא ביקשה לשלם. הבקשה לא תאושר כפי שהיא.</p>\n<p>מה שקורה בבנק אמיתי הוא לא דחייה — <b>אלא פריסה ארוכה יותר.</b> אם היא יכולה לשלם רק את המקסימום המותר, פשוט צריך יותר תשלומים.</p>\n<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p><b>1.</b> צור משתנה בשם <code>max_monthly</code> שמחשב שליש מ-<code>income</code> ב<b>חלוקה שלמה</b>, כך שהתוצאה תהיה בשקלים שלמים. הוא מחזיק את ההחזר הגבוה ביותר שמותר לה.</p>\n<p><b>2.</b> צור משתנה בשם <code>approved_monthly</code> שמקבל את <b>הקטן מבין</b> <code>monthly</code> ל-<code>max_monthly</code>. הוא מחזיק את ההחזר שייקבע בפועל.</p>\n<p><b>3.</b> צור משתנה בשם <code>real_months</code> שמחשב את <code>amount</code> ב<b>חלוקה שלמה</b> ב-<code>approved_monthly</code>. הוא מחזיק כמה תשלומים מלאים יידרשו.</p>\n<p><b>4.</b> צור משתנה בשם <code>last_payment</code> שמחשב את <b>שארית החלוקה</b> של <code>amount</code> ב-<code>approved_monthly</code>. הוא מחזיק מה יישאר לתשלום האחרון.</p>\n</div>\n<p>⚠️ <b>אין <code>if</code> השבוע.</b> \"אם ההחזר גדול מהמותר אז…\" הוא בדיוק מה ש-<code>min</code> עושה בשורה אחת — ראה שבוע 6.</p>\n<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p><b>הדפס שלוש שורות, בסדר הזה:</b></p>\n<p><b>1.</b> שורה שמתחילה בתווית <code>החזר מבוקש:</code> ואחריה הערך של <code>monthly</code>.</p>\n<p><b>2.</b> שורה שמתחילה בתווית <code>החזר מאושר:</code> ואחריה הערך של <code>approved_monthly</code>.</p>\n<p><b>3.</b> שורה שמתחילה בתווית <code>פריסה:</code>, אחריה <code>real_months</code>, אחריה המילים <code>תשלומים ועוד</code>, ואחריהן <code>last_payment</code>.</p>\n</div>\n<p><b>שורת הפריסה נראית כך:</b></p>\n<pre dir=\"ltr\">פריסה: 10 תשלומים ועוד 1000</pre>\n<h2>מה נבדק</h2>\n<ul>\n<li>עשרת המשתנים קיימים, בשמות המדויקים</li>\n<li><b>הטיפוסים נכונים</b> — ‏<code>income</code>, <code>amount</code> ו-<code>months</code> הם מספרים שלמים, ‏<code>has_account</code> הוא אמת או שקר, ו-<code>name</code> נשאר מחרוזת</li>\n<li><code>max_monthly</code> הוא שליש מההכנסה בשקלים שלמים, ו-<code>approved_monthly</code> אינו גדול ממנו</li>\n<li><code>real_months</code> כפול <code>approved_monthly</code>, ועוד <code>last_payment</code>, מחזירים בדיוק את הסכום המבוקש — ו-<code>last_payment</code> קטן מתשלום מלא</li>\n<li>ארבע שורות מודפסות: שורת הפתיחה ושלוש שורות ההחלטה</li>\n</ul>\n<h2>מותר להיעזר</h2>\n<ul>\n<li><b>באלעד</b> — במיוחד על מה שחוזר ממנו <code>input()</code>, ועל למה יש כלל כזה בבנק</li>\n<li><b>בשינוי הקלט והרצה חוזרת.</b> נסה הכנסה של 9,000 במקום 4,200 ותראה מה קורה לפריסה. זו הדרך הכי מהירה להבין מה בדיוק <code>min</code> עושה כאן</li>\n</ul>\n<p><b>אין תנאים ואין לולאות השבוע.</b></p>",
     "taskBlocks": [
       {
         "sec": "לפני שמתחילים",
-        "html": "<p>עד היום כל הנתונים היו כתובים בקוד שלך. <b>מהיום התוכנית מקבלת אותם מבחוץ</b> — ואותה תוכנית בדיוק תיתן תשובה אחרת לכל לקוח.</p>"
+        "html": "<p>הנתונים כבר לא כתובים בקוד. הם מגיעים מטאב <b>קלט</b> שבלוח התוצאות — שורה אחת לכל <code>input()</code>, לפי הסדר.</p>"
       },
       {
         "sec": "לפני שמתחילים",
-        "html": "<p>זה ההבדל בין מחשבון שכתבת לעצמך לבין כלי שאפשר לתת לפקיד בסניף.</p>"
+        "html": "<p>הבקשה שלפניך:</p>"
       },
       {
-        "sec": "איך קלט עובד כאן",
-        "html": "<p>הפונקציה <code>input()</code> קוראת <b>שורה אחת</b> ממה שהוקלד. בלוח התוצאות למטה יש טאב <b>קלט</b> — שם יושבות השורות שהתוכנית שלך תקרא, אחת לכל <code>input()</code>, לפי הסדר.</p>"
-      },
-      {
-        "sec": "איך קלט עובד כאן",
-        "html": "<p>הקלט של הבקשה שלפניך:</p>"
-      },
-      {
-        "sec": "איך קלט עובד כאן",
+        "sec": "לפני שמתחילים",
         "html": "<pre dir=\"ltr\">דנה לוי\n4200\n15000\n10\n1</pre>",
         "glue": true
       },
       {
-        "sec": "איך קלט עובד כאן",
-        "html": "<p><b>תוכל לשנות אותו ולהריץ שוב.</b> זה בדיוק מה שהופך את זה לכלי: לקוח אחר, אותה תוכנית, תשובה אחרת. ⚠️ <b>הבדיקות תמיד רצות על הקלט שלמעלה</b>, גם אם שינית — אחרת כל ניסוי שלך היה מפיל אותן.</p>"
-      },
-      {
-        "sec": "המלכודת של השבוע",
-        "html": "<p><code>input()</code> מחזיר <b>תמיד מחרוזת</b>. גם כשהוקלד מספר.</p>"
-      },
-      {
-        "sec": "המלכודת של השבוע",
-        "html": "<p>תריץ את שתי השורות האלה לבד, עם <code>5</code> בקלט, ותראה מה יוצא:</p>"
-      },
-      {
-        "sec": "המלכודת של השבוע",
-        "html": "<pre dir=\"ltr\">x = input()\nprint(x + x)</pre>",
-        "glue": true
-      },
-      {
-        "sec": "המלכודת של השבוע",
-        "html": "<p>קיבלת <code>55</code> ולא <code>10</code>. ‏<code>+</code> על שתי מחרוזות <b>מדביק</b> אותן; הוא לא מחבר. כדי לחשב צריך להמיר:</p>"
-      },
-      {
-        "sec": "המלכודת של השבוע",
-        "html": "<table><tr><th>הפונקציה</th><th>ממירה ל</th><th>דוגמה</th></tr>\n<tr><td><code>int()</code></td><td>מספר שלם</td><td><code>int(\"15000\")</code></td></tr>\n<tr><td><code>float()</code></td><td>מספר עשרוני</td><td><code>float(\"3.5\")</code></td></tr>\n<tr><td><code>str()</code></td><td>מחרוזת</td><td><code>str(1400)</code></td></tr>\n<tr><td><code>bool()</code></td><td>אמת או שקר</td><td><code>bool(0)</code></td></tr>\n</table>",
-        "glue": true
-      },
-      {
-        "sec": "המלכודת של השבוע",
-        "html": "<p>⚠️ <b>‏<code>bool</code> של מחרוזת כמעט תמיד <code>True</code>.</b> ‏<code>bool(\"לא\")</code> הוא <code>True</code>, ו-<code>bool(\"0\")</code> גם הוא <code>True</code> — כי שתיהן מחרוזות שאינן ריקות. רק <code>bool(0)</code> על <b>המספר</b> אפס הוא <code>False</code>. זו הסיבה שממירים קודם ל-<code>int</code>.</p>"
+        "sec": "לפני שמתחילים",
+        "html": "<p><b>תוכל לשנות את הקלט ולהריץ שוב</b> — זה בדיוק מה שהופך את זה לכלי. ⚠️ <b>הבדיקות תמיד רצות על הקלט שלמעלה</b>, גם אם שינית.</p>"
       },
       {
         "sec": "חלק א' — קליטת הבקשה",
-        "html": "<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p>חמש שורות קלט, לפי הסדר. <b>כל אחת נכנסת למשתנה, ושלוש מהן צריכות המרה.</b></p>\n<table><tr><th>שם המשתנה</th><th>מה הוא מייצג</th><th>הטיפוס שהוא צריך להיות</th></tr>\n<tr><td><b>1 ·</b> <code>name</code></td><td>שם הלקוחה</td><td>מחרוזת, כפי שהתקבלה</td></tr>\n<tr><td><b>2 ·</b> <code>income</code></td><td>ההכנסה החודשית</td><td>מספר שלם</td></tr>\n<tr><td><b>3 ·</b> <code>amount</code></td><td>הסכום המבוקש</td><td>מספר שלם</td></tr>\n<tr><td><b>4 ·</b> <code>months</code></td><td>מספר התשלומים המבוקש</td><td>מספר שלם</td></tr>\n<tr><td><b>5 ·</b> <code>has_account</code></td><td>האם היא כבר לקוחה שלנו</td><td>אמת או שקר</td></tr>\n</table>\n<p>ואז <b>שורת פתיחה אחת</b>, שמדביקה טקסט לשם:</p>\n<pre dir=\"ltr\">שלום דנה לוי, קיבלנו את הבקשה.</pre>\n</div>"
-      },
-      {
-        "sec": "חלק א' — קליטת הבקשה",
-        "html": "<p>⚠️ <b>‏<code>has_account</code> מגיע כ-<code>\"1\"</code> או <code>\"0\"</code>.</b> שתי המרות, לא אחת — קודם למספר, ואז לאמת או שקר. אם תמיר ישירות למחרוזת תקבל <code>True</code> בשני המקרים, ולקוח חדש יירשם כוותיק.</p>"
+        "html": "<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p><b>קלוט חמש שורות, בסדר הזה בדיוק:</b></p>\n<p><b>1.</b> צור משתנה בשם <code>name</code> שקולט שורה מהלקוחה ושומר אותה <b>כפי שהתקבלה</b>, בלי המרה. הוא מחזיק את שמה.</p>\n<p><b>2.</b> צור משתנה בשם <code>income</code> שקולט שורה מהלקוחה וממיר אותה ל<b>מספר שלם</b>. הוא מחזיק את ההכנסה החודשית.</p>\n<p><b>3.</b> צור משתנה בשם <code>amount</code> שקולט שורה מהלקוחה וממיר אותה ל<b>מספר שלם</b>. הוא מחזיק את הסכום המבוקש.</p>\n<p><b>4.</b> צור משתנה בשם <code>months</code> שקולט שורה מהלקוחה וממיר אותה ל<b>מספר שלם</b>. הוא מחזיק את מספר התשלומים המבוקש.</p>\n<p><b>5.</b> צור משתנה בשם <code>has_account</code> שקולט שורה מהלקוחה, ממיר אותה ל<b>מספר שלם</b>, ואז ממיר את התוצאה ל<b>אמת או שקר</b>. הוא מחזיק את התשובה לשאלה אם היא כבר לקוחה שלנו. <b>שתי המרות, לא אחת.</b></p>\n<p><b>6.</b> הדפס <b>שורת פתיחה אחת</b> שמדביקה את <code>name</code> לטקסט, כך:</p>\n<pre dir=\"ltr\">שלום דנה לוי, קיבלנו את הבקשה.</pre>\n</div>"
       },
       {
         "sec": "חלק ב' — ההחזר המבוקש",
-        "html": "<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<table><tr><th>שם המשתנה</th><th>מה הוא מייצג</th><th>איך מחשבים</th></tr>\n<tr><td><code>monthly</code></td><td>כמה הלקוחה מבקשת לשלם בחודש</td><td>הסכום חלקי מספר התשלומים</td></tr>\n</table>\n</div>"
+        "html": "<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p>צור משתנה בשם <code>monthly</code> שמחשב את <code>amount</code> <b>חלקי</b> <code>months</code>. הוא מחזיק כמה הלקוחה מבקשת לשלם בכל חודש.</p>\n</div>"
       },
       {
         "sec": "חלק ג' — הכלל של הבנק ⭐",
-        "html": "<p><b>הבנק לא מאשר החזר חודשי שגדול משליש מההכנסה.</b> זה לא קפריזה: לקוח שמחזיר יותר מזה נקלע לחובות, וזו גם דרישה של הרגולטור.</p>"
-      },
-      {
-        "sec": "חלק ג' — הכלל של הבנק ⭐",
-        "html": "<p>ההכנסה כאן היא 4,200. <b>תחשב בראש כמה זה שליש, ותשווה למה שהיא ביקשה לשלם.</b> הבקשה לא תאושר כפי שהיא.</p>"
+        "html": "<p><b>הבנק לא מאשר החזר חודשי שגדול משליש מההכנסה.</b> ההכנסה כאן 4,200 — תחשב בראש כמה זה שליש, ותשווה למה שהיא ביקשה לשלם. הבקשה לא תאושר כפי שהיא.</p>"
       },
       {
         "sec": "חלק ג' — הכלל של הבנק ⭐",
@@ -1629,7 +1587,7 @@ export const WEEKS = {
       },
       {
         "sec": "חלק ג' — הכלל של הבנק ⭐",
-        "html": "<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<table><tr><th>שם המשתנה</th><th>מה הוא מייצג</th><th>איך מחשבים</th></tr>\n<tr><td><b>1 ·</b> <code>max_monthly</code></td><td>ההחזר הגבוה ביותר שמותר לה</td><td>שליש מההכנסה, <b>בשקלים שלמים</b></td></tr>\n<tr><td><b>2 ·</b> <code>approved_monthly</code></td><td>ההחזר שייקבע בפועל</td><td>הקטן מבין <code>monthly</code> ל-<code>max_monthly</code></td></tr>\n<tr><td><b>3 ·</b> <code>real_months</code></td><td>כמה תשלומים מלאים יידרשו</td><td>הסכום <b>מנה שלמה</b> <code>approved_monthly</code></td></tr>\n<tr><td><b>4 ·</b> <code>last_payment</code></td><td>מה יישאר לתשלום האחרון</td><td>הסכום <b>שארית</b> <code>approved_monthly</code></td></tr>\n</table>\n</div>"
+        "html": "<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p><b>1.</b> צור משתנה בשם <code>max_monthly</code> שמחשב שליש מ-<code>income</code> ב<b>חלוקה שלמה</b>, כך שהתוצאה תהיה בשקלים שלמים. הוא מחזיק את ההחזר הגבוה ביותר שמותר לה.</p>\n<p><b>2.</b> צור משתנה בשם <code>approved_monthly</code> שמקבל את <b>הקטן מבין</b> <code>monthly</code> ל-<code>max_monthly</code>. הוא מחזיק את ההחזר שייקבע בפועל.</p>\n<p><b>3.</b> צור משתנה בשם <code>real_months</code> שמחשב את <code>amount</code> ב<b>חלוקה שלמה</b> ב-<code>approved_monthly</code>. הוא מחזיק כמה תשלומים מלאים יידרשו.</p>\n<p><b>4.</b> צור משתנה בשם <code>last_payment</code> שמחשב את <b>שארית החלוקה</b> של <code>amount</code> ב-<code>approved_monthly</code>. הוא מחזיק מה יישאר לתשלום האחרון.</p>\n</div>"
       },
       {
         "sec": "חלק ג' — הכלל של הבנק ⭐",
@@ -1637,7 +1595,7 @@ export const WEEKS = {
       },
       {
         "sec": "חלק ג' — הכלל של הבנק ⭐",
-        "html": "<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p><b>שלוש שורות פלט, בסדר הזה:</b></p>\n<table><tr><th>מה מדפיסים</th><th>התווית</th></tr>\n<tr><td><code>monthly</code></td><td><code>החזר מבוקש:</code></td></tr>\n<tr><td><code>approved_monthly</code></td><td><code>החזר מאושר:</code></td></tr>\n<tr><td><code>real_months</code> ו-<code>last_payment</code></td><td><code>פריסה:</code> ואחריהם שני המספרים</td></tr>\n</table>\n</div>"
+        "html": "<div class=\"do\"><span class=\"do-tag\">לכתוב בסקריפט</span>\n<p><b>הדפס שלוש שורות, בסדר הזה:</b></p>\n<p><b>1.</b> שורה שמתחילה בתווית <code>החזר מבוקש:</code> ואחריה הערך של <code>monthly</code>.</p>\n<p><b>2.</b> שורה שמתחילה בתווית <code>החזר מאושר:</code> ואחריה הערך של <code>approved_monthly</code>.</p>\n<p><b>3.</b> שורה שמתחילה בתווית <code>פריסה:</code>, אחריה <code>real_months</code>, אחריה המילים <code>תשלומים ועוד</code>, ואחריהן <code>last_payment</code>.</p>\n</div>"
       },
       {
         "sec": "חלק ג' — הכלל של הבנק ⭐",
@@ -1650,7 +1608,7 @@ export const WEEKS = {
       },
       {
         "sec": "מה נבדק",
-        "html": "<ul>\n<li>עשרת המשתנים קיימים, בשמות המדויקים</li>\n<li><b>הטיפוסים נכונים</b> — ‏<code>income</code>, <code>amount</code> ו-<code>months</code> הם מספרים שלמים, ‏<code>has_account</code> הוא אמת או שקר, ו-<code>name</code> נשאר מחרוזת</li>\n<li><code>approved_monthly</code> אינו גדול מ-<code>max_monthly</code></li>\n<li><code>real_months</code> כפול <code>approved_monthly</code>, ועוד <code>last_payment</code>, מחזירים בדיוק את הסכום המבוקש</li>\n<li>ארבע שורות הפלט מודפסות</li>\n</ul>"
+        "html": "<ul>\n<li>עשרת המשתנים קיימים, בשמות המדויקים</li>\n<li><b>הטיפוסים נכונים</b> — ‏<code>income</code>, <code>amount</code> ו-<code>months</code> הם מספרים שלמים, ‏<code>has_account</code> הוא אמת או שקר, ו-<code>name</code> נשאר מחרוזת</li>\n<li><code>max_monthly</code> הוא שליש מההכנסה בשקלים שלמים, ו-<code>approved_monthly</code> אינו גדול ממנו</li>\n<li><code>real_months</code> כפול <code>approved_monthly</code>, ועוד <code>last_payment</code>, מחזירים בדיוק את הסכום המבוקש — ו-<code>last_payment</code> קטן מתשלום מלא</li>\n<li>ארבע שורות מודפסות: שורת הפתיחה ושלוש שורות ההחלטה</li>\n</ul>"
       },
       {
         "sec": "מותר להיעזר",
