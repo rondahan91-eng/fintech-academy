@@ -65,9 +65,18 @@ $('gate-form').addEventListener('submit', async (e) => {
   }
 });
 
+// ⚠️ **יציאה חוזרת לדלת, לא לשער של הפאנל.** ‏location.reload() השאיר
+//    את המורה על teacher.html מול טופס הסיסמה, בלי שום קישור למסך
+//    הכניסה — והדרך היחידה חזרה לכניסת תלמיד הייתה להקליד את הכתובת
+//    מחדש. קרה בכיתה על מחשב שהמורה פתח ואז מסר לתלמיד.
+//
+// ⚠️ **‏switch=1 ולא login.html לבדו.** בלי הפרמטר, מחשב שיש עליו
+//    אסימון תלמיד קופץ מ-login.html ישר למסך העבודה שלו (login.js §23),
+//    והמורה שוב לא מגיע לטופס. הניתוק עולה לתלמיד כניסה חוזרת בלבד:
+//    הטיוטה שלו ב-localStorage לפי מזהה ושבוע, ו-session.clear() לא נוגע בה.
 $('btn-out').addEventListener('click', () => {
   token.set(null);
-  location.reload();
+  location.replace('login.html?switch=1');
 });
 
 async function enterPanel() {

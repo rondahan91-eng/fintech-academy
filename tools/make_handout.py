@@ -112,6 +112,20 @@ def md_to_html(md: str) -> str:
         line = lines[i]
         stripped = line.strip()
 
+        # ⚠️ **גוש "לכתוב בסקריפט".** ‏:::do פותח ו-::: סוגר, בדיוק כמו
+        #    ב-build_app_content.py. בלי ההכרה הזאת שתי השורות נבלעו
+        #    לתוך הפסקה שאחריהן והודפסו לתלמיד כטקסט "do:::".
+        if stripped == ":::do":
+            i += 1
+            body = []
+            while i < len(lines) and lines[i].strip() != ":::":
+                body.append(lines[i])
+                i += 1
+            i += 1
+            out.append('<div class="do"><span class="do-tag">לכתוב בסקריפט</span>'
+                       + md_to_html("\n".join(body)) + "</div>")
+            continue
+
         # גוש קוד
         if stripped.startswith("```"):
             i += 1
@@ -230,6 +244,15 @@ tr:nth-child(even) td { background:#fafbfc; }
 blockquote { background:var(--warn); border-inline-start:4px solid var(--warn-line);
              margin:.9em 0; padding:.6em .9em; border-radius:0 4px 4px 0; }
 blockquote p { margin:.3em 0; }
+/* גוש "לכתוב בסקריפט" — אותו מראה שיש לו באפליקציה, כדי שהמורה
+   המדפיס והתלמיד שעל המסך יראו את אותו גוש. */
+.do { position:relative; margin:.9em 0; padding:1.9em .8em .6em;
+      border:1px solid #CFE0FF; border-radius:4px; background:#F5F9FF; }
+.do-tag { position:absolute; top:0; inset-inline-start:0; background:var(--accent);
+          color:#fff; font-size:10.5px; font-weight:600;
+          padding:2px 9px; border-radius:0 4px 0 8px; }
+.do > *:first-child { margin-top:0; }
+.do > *:last-child { margin-bottom:0; }
 hr { border:none; border-top:1px solid var(--line); margin:1.6em 0; }
 a { color:var(--accent); }
 .box { display:inline-block; width:.95em; height:.95em; border:1.5px solid var(--muted);
