@@ -102,6 +102,21 @@ def test_max_monthly_is_a_third():
     )
 
 
+def test_within_limit_is_boolean():
+    """חלק ג': הכלל של הבנק נשמר כאמת או שקר"""
+    value = _get("within_limit")
+    assert isinstance(value, bool), (
+        f"within_limit הוא {type(value).__name__} ולא אמת או שקר. "
+        "השוואה בין שני מספרים מחזירה בדיוק את הטיפוס הזה."
+    )
+    # ⚠️ **נגזר מהמשתנים של התלמיד ולא קבוע כ-False.** תלמיד שישנה
+    #    את הקלט כדי לנסות — ואנחנו מבקשים ממנו — עדיין נבדק נכון.
+    assert value == (_get("monthly") <= _get("max_monthly")), (
+        f"within_limit יצא {value}. ההחזר המבוקש הוא {_get('monthly')}, "
+        f"התקרה היא {_get('max_monthly')} — תבדוק לאיזה כיוון ההשוואה."
+    )
+
+
 def test_approved_is_the_smaller():
     """חלק ג': ההחזר המאושר הוא הקטן מבין השניים"""
     expected = min(_get("monthly"), _get("max_monthly"))
@@ -134,7 +149,8 @@ def test_split_adds_up():
 
 
 def test_decision_printed():
-    """חלק ג': שלוש שורות ההחלטה מודפסות"""
-    missing = [lbl for lbl in ["החזר מבוקש:", "החזר מאושר:", "פריסה:"]
+    """חלק ג': ארבע שורות ההחלטה מודפסות"""
+    missing = [lbl for lbl in
+               ["החזר מבוקש:", "בתוך התקרה:", "החזר מאושר:", "פריסה:"]
                if lbl not in OUTPUT]
     assert not missing, f"חסרות שורות: {', '.join(missing)}"

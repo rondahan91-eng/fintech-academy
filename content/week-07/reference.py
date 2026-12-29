@@ -27,6 +27,10 @@ monthly = amount / months
 # ⚠️ min במקום if. שליש מההכנסה, בשקלים שלמים.
 
 max_monthly = income // 3
+# ⚠️ **ההשוואה היא הכלל עצמו, לא תנאי.** היא מחזירה אמת או שקר
+#    ונשמרת כמו כל ערך אחר. ה-if שמגיע בשבוע 11 הוא מה שעושים
+#    *עם* הערך הזה, ואין בו צורך כאן.
+within_limit = monthly <= max_monthly
 approved_monthly = min(monthly, max_monthly)
 
 real_months = amount // approved_monthly
@@ -35,5 +39,6 @@ last_payment = amount % approved_monthly
 print()
 print("=== ההחלטה ===")
 print("החזר מבוקש:", monthly)
+print("בתוך התקרה:", within_limit)
 print("החזר מאושר:", approved_monthly)
 print("פריסה:", real_months, "תשלומים ועוד", last_payment)

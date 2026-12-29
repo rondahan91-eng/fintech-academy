@@ -14,7 +14,7 @@
 TOL = 0.01
 
 NEEDED = ["name", "income", "amount", "months", "has_account",
-          "monthly", "max_monthly", "approved_monthly",
+          "monthly", "max_monthly", "within_limit", "approved_monthly",
           "real_months", "last_payment"]
 
 
@@ -77,6 +77,20 @@ def test_cap_value_and_type():
     )
 
 
+def test_rule_is_recorded_as_a_flag():
+    got = _v("within_limit")
+    assert isinstance(got, bool), (
+        f"within_limit הוא {type(got).__name__}. ההשוואה עצמה מחזירה bool "
+        "— אין צורך לעטוף אותה בכלום."
+    )
+    # ⚠️ **הבקשה חורגת, ולכן הדגל שקר.** דגל שיצא אמת הוא כמעט תמיד
+    #    השוואה הפוכה, ולא שגיאה בחישוב התקרה.
+    assert got is False, (
+        "within_limit יצא אמת. ‏1500.0 לחודש מול תקרה של 1400 — "
+        "הבקשה הזאת חורגת."
+    )
+
+
 def test_cap_actually_bound():
     # הלקוחה ביקשה יותר מהמותר, ולכן המאושר הוא התקרה ולא הבקשה.
     assert abs(_v("approved_monthly") - 1400) < TOL, (
@@ -104,7 +118,8 @@ def test_schedule_is_consistent():
 # --- הפלט ---
 
 def test_output_lines():
-    wanted = ("שלום", "דנה לוי", "החזר מבוקש:", "החזר מאושר:", "פריסה:")
+    wanted = ("שלום", "דנה לוי", "החזר מבוקש:", "בתוך התקרה:",
+              "החזר מאושר:", "פריסה:")
     absent = [w for w in wanted if w not in OUTPUT]
     assert not absent, f"חסר בפלט: {', '.join(absent)}"
 
