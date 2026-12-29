@@ -56,15 +56,16 @@ def test_numbers_converted():
     assert _whole("months") == 10, "months אינו מספר התשלומים שבקלט."
 
 
-def test_has_account_is_boolean():
-    """חלק א': הלקוחה הקיימת נקלטה כאמת או שקר"""
+def test_has_account_was_read():
+    """חלק א': התשובה על החשבון נקלטה כפי שהיא"""
     value = _get("has_account")
-    assert isinstance(value, bool), (
-        f"has_account הוא {type(value).__name__} ולא אמת או שקר. "
-        "שתי המרות: קודם int, ואז bool."
+    assert isinstance(value, str), (
+        f"has_account הוא {type(value).__name__} ולא מחרוזת. "
+        "השורה הזאת נקלטת כפי שהיא, בלי המרה."
     )
-    assert value is True, (
-        "has_account יצא False. בקלט יש 1, כלומר לקוחה קיימת."
+    assert value.strip() == "כן", (
+        f"has_account הוא {value!r}. הוא אמור להיות השורה החמישית של הקלט. "
+        "תבדוק שקראת חמש שורות, בסדר הנכון."
     )
 
 
@@ -102,55 +103,22 @@ def test_max_monthly_is_a_third():
     )
 
 
-def test_within_limit_is_boolean():
-    """חלק ג': הכלל של הבנק נשמר כאמת או שקר"""
-    value = _get("within_limit")
-    assert isinstance(value, bool), (
-        f"within_limit הוא {type(value).__name__} ולא אמת או שקר. "
-        "השוואה בין שני מספרים מחזירה בדיוק את הטיפוס הזה."
-    )
-    # ⚠️ **נגזר מהמשתנים של התלמיד ולא קבוע כ-False.** תלמיד שישנה
-    #    את הקלט כדי לנסות — ואנחנו מבקשים ממנו — עדיין נבדק נכון.
-    assert value == (_get("monthly") <= _get("max_monthly")), (
-        f"within_limit יצא {value}. ההחזר המבוקש הוא {_get('monthly')}, "
-        f"התקרה היא {_get('max_monthly')} — תבדוק לאיזה כיוון ההשוואה."
-    )
-
-
-def test_approved_is_the_smaller():
-    """חלק ג': ההחזר המאושר הוא הקטן מבין השניים"""
-    expected = min(_get("monthly"), _get("max_monthly"))
-    value = _get("approved_monthly")
+def test_real_months_uses_the_approved_payment():
+    """חלק ג': הפריסה נמדדת לפי ההחזר שהבנק מאשר"""
+    # ⚠️ **נגזר מהמשתנים של התלמיד ולא קבוע כ-10.** אנחנו מבקשים ממנו
+    #    לשנות את הקלט ולהריץ שוב, ובדיקה שקובעת מספר הייתה מענישה
+    #    אותו בדיוק על זה.
+    approved = min(_get("monthly"), _get("max_monthly"))
+    expected = _get("amount") // approved
+    value = _get("real_months")
     assert abs(value - expected) < CENT, (
-        f"approved_monthly יצא {value}. הקטן מבין {_get('monthly')} "
-        f"ל-{_get('max_monthly')} הוא {expected}."
-    )
-    assert value <= _get("max_monthly") + CENT, (
-        "approved_monthly גדול מהתקרה. זה בדיוק מה שהכלל אוסר."
-    )
-
-
-def test_split_adds_up():
-    """חלק ג': הפריסה מחזירה את הסכום במדויק"""
-    # ⚠️ **זו הבדיקה שבאמת שווה משהו כאן.** היא לא משווה למספר קבוע
-    #    אלא שואלת אם הפריסה של התלמיד **סוגרת** — וזה מה שבנק בודק.
-    months = _get("real_months")
-    last = _get("last_payment")
-    approved = _get("approved_monthly")
-    total = months * approved + last
-    assert abs(total - _get("amount")) < CENT, (
-        f"‏{months} תשלומים של {approved} ועוד {last} הם {total}, "
-        f"והסכום המבוקש הוא {_get('amount')}. הפריסה מאבדת או ממציאה כסף."
-    )
-    assert last < approved + CENT, (
-        f"last_payment יצא {last}, והוא אינו קטן מתשלום מלא. "
-        "אם נשאר תשלום שלם — הוא היה צריך להיספר ב-real_months."
+        f"real_months יצא {value}, והפריסה לפי החזר של {approved} "
+        f"נותנת {expected}. הבנק קובע את גובה התשלום, לא הלקוחה."
     )
 
 
 def test_decision_printed():
-    """חלק ג': ארבע שורות ההחלטה מודפסות"""
-    missing = [lbl for lbl in
-               ["החזר מבוקש:", "בתוך התקרה:", "החזר מאושר:", "פריסה:"]
+    """חלק ג': שתי שורות ההחלטה מודפסות"""
+    missing = [lbl for lbl in ["החזר מבוקש:", "תשלומים בפועל:"]
                if lbl not in OUTPUT]
     assert not missing, f"חסרות שורות: {', '.join(missing)}"

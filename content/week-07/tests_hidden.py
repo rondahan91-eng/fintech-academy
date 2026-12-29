@@ -14,8 +14,7 @@
 TOL = 0.01
 
 NEEDED = ["name", "income", "amount", "months", "has_account",
-          "monthly", "max_monthly", "within_limit", "approved_monthly",
-          "real_months", "last_payment"]
+          "monthly", "max_monthly", "real_months"]
 
 
 def _v(key):
@@ -54,13 +53,11 @@ def test_name_kept_as_text():
     )
 
 
-def test_flag_is_true_boolean():
+def test_account_answer_read_verbatim():
     got = _v("has_account")
-    assert isinstance(got, bool), (
-        f"has_account הוא {type(got).__name__}. "
-        "מחרוזת לא ריקה תמיד אמת — קודם int ואז bool."
+    assert isinstance(got, str) and got.strip() == "כן", (
+        f"has_account הוא {got!r}. השורה החמישית נשמרת ללא שינוי."
     )
-    assert got is True
 
 
 # --- החישוב ---
@@ -77,58 +74,29 @@ def test_cap_value_and_type():
     )
 
 
-def test_rule_is_recorded_as_a_flag():
-    got = _v("within_limit")
-    assert isinstance(got, bool), (
-        f"within_limit הוא {type(got).__name__}. ההשוואה עצמה מחזירה bool "
-        "— אין צורך לעטוף אותה בכלום."
-    )
-    # ⚠️ **הבקשה חורגת, ולכן הדגל שקר.** דגל שיצא אמת הוא כמעט תמיד
-    #    השוואה הפוכה, ולא שגיאה בחישוב התקרה.
-    assert got is False, (
-        "within_limit יצא אמת. ‏1500.0 לחודש מול תקרה של 1400 — "
-        "הבקשה הזאת חורגת."
-    )
-
-
-def test_cap_actually_bound():
-    # הלקוחה ביקשה יותר מהמותר, ולכן המאושר הוא התקרה ולא הבקשה.
-    assert abs(_v("approved_monthly") - 1400) < TOL, (
-        f"approved_monthly יצא {_v('approved_monthly')} במקום 1400."
-    )
-    assert _v("approved_monthly") <= _v("max_monthly") + TOL
-
-
-def test_schedule_values():
-    assert abs(_v("real_months") - 10) < TOL, (
-        f"real_months יצא {_v('real_months')} במקום 10."
-    )
-    assert abs(_v("last_payment") - 1000) < TOL, (
-        f"last_payment יצא {_v('last_payment')} במקום 1000."
-    )
-
-
-def test_schedule_is_consistent():
-    built = _v("real_months") * _v("approved_monthly") + _v("last_payment")
-    assert abs(built - _v("amount")) < TOL, (
-        f"הפריסה מסתכמת ב-{built} ולא ב-{_v('amount')}."
+def test_schedule_follows_the_cap():
+    # ⚠️ **הקלט הרשמי אינו מפריד בין שתי הדרכים.** ‏15000//1400 ו-
+    #    ‏15000//1500.0 נותנים שניהם 10, ולכן תלמיד שהתעלם מהתקרה
+    #    עובר כאן. ראה ההערה ב-meta.yml.
+    approved = min(_v("monthly"), _v("max_monthly"))
+    assert abs(_v("real_months") - _v("amount") // approved) < TOL, (
+        f"real_months יצא {_v('real_months')}. לפי החזר של {approved} "
+        f"הפריסה היא {_v('amount') // approved}."
     )
 
 
 # --- הפלט ---
 
 def test_output_lines():
-    wanted = ("שלום", "דנה לוי", "החזר מבוקש:", "בתוך התקרה:",
-              "החזר מאושר:", "פריסה:")
+    wanted = ("שלום", "דנה לוי", "החזר מבוקש:", "תשלומים בפועל:")
     absent = [w for w in wanted if w not in OUTPUT]
     assert not absent, f"חסר בפלט: {', '.join(absent)}"
 
 
-def test_schedule_line_shows_both_numbers():
-    """שורת הפריסה מציגה את מספר התשלומים ואת התשלום האחרון"""
-    row = [ln for ln in LINES if ln.strip().startswith("פריסה:")]
-    assert row, "לא מצאתי שורה שמתחילה ב-'פריסה:'"
-    text = row[0]
-    assert "10" in text and "1000" in text, (
-        f"שורת הפריסה היא '{text.strip()}' וחסר בה אחד משני המספרים."
+def test_schedule_line_shows_the_count():
+    """שורת הפריסה מציגה את מספר התשלומים בפועל"""
+    row = [ln for ln in LINES if ln.strip().startswith("תשלומים בפועל:")]
+    assert row, "לא מצאתי שורה שמתחילה ב-'תשלומים בפועל:'"
+    assert str(int(_v("real_months"))) in row[0], (
+        f"השורה היא '{row[0].strip()}' ואין בה את הערך של real_months."
     )
