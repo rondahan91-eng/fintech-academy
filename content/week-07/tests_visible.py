@@ -103,12 +103,25 @@ def test_max_monthly_is_a_third():
     )
 
 
+def test_approved_is_the_smaller():
+    """חלק ג': ההחזר המאושר הוא הקטן מבין השניים"""
+    expected = min(_get("monthly"), _get("max_monthly"))
+    value = _get("approved_monthly")
+    assert abs(value - expected) < CENT, (
+        f"approved_monthly יצא {value}. ההחזר שביקשה הוא {_get('monthly')}, "
+        f"התקרה היא {_get('max_monthly')} — ורק אחד מהם יכול להיקבע."
+    )
+    assert value <= _get("max_monthly") + CENT, (
+        "approved_monthly גדול מהתקרה. זה בדיוק מה שהכלל אוסר."
+    )
+
+
 def test_real_months_uses_the_approved_payment():
-    """חלק ג': הפריסה נמדדת לפי ההחזר שהבנק מאשר"""
+    """חלק ג': הפריסה נמדדת לפי ההחזר שאושר"""
     # ⚠️ **נגזר מהמשתנים של התלמיד ולא קבוע כ-10.** אנחנו מבקשים ממנו
     #    לשנות את הקלט ולהריץ שוב, ובדיקה שקובעת מספר הייתה מענישה
     #    אותו בדיוק על זה.
-    approved = min(_get("monthly"), _get("max_monthly"))
+    approved = _get("approved_monthly")
     expected = _get("amount") // approved
     value = _get("real_months")
     assert abs(value - expected) < CENT, (
@@ -118,7 +131,7 @@ def test_real_months_uses_the_approved_payment():
 
 
 def test_decision_printed():
-    """חלק ג': שתי שורות ההחלטה מודפסות"""
-    missing = [lbl for lbl in ["החזר מבוקש:", "תשלומים בפועל:"]
+    """חלק ג': שלוש שורות ההחלטה מודפסות"""
+    missing = [lbl for lbl in ["החזר מבוקש:", "החזר מאושר:", "פריסה:"]
                if lbl not in OUTPUT]
     assert not missing, f"חסרות שורות: {', '.join(missing)}"

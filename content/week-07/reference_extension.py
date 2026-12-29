@@ -22,12 +22,14 @@ monthly = amount / months
 # --- חלק ג': הכלל של הבנק ---
 
 max_monthly = income // 3
-real_months = amount // min(monthly, max_monthly)
+approved_monthly = min(monthly, max_monthly)
+real_months = amount // approved_monthly
 
 print()
 print("=== ההחלטה ===")
 print("החזר מבוקש:", monthly)
-print("תשלומים בפועל:", real_months)
+print("החזר מאושר:", approved_monthly)
+print("פריסה:", real_months, "תשלומים")
 
 # ══ ההרחבה ══════════════════════════════════════════════════════════
 # ⚠️ שלוש הקריאות האלה חייבות לבוא אחרי החמש שלמעלה — input קורא

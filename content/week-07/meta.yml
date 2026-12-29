@@ -52,6 +52,7 @@ fixture:
 
   monthly: 1500.0
   max_monthly: 1400
+  approved_monthly: 1400
   real_months: 10
 
   # ההרחבה

@@ -28,12 +28,13 @@ monthly = amount / months
 # ⚠️ min במקום if. שליש מההכנסה, בשקלים שלמים.
 
 max_monthly = income // 3
-# ⚠️ **min בתוך החישוב, בלי משתנה ביניים.** זה מה שהופך את החלק
-#    הזה למשימה: התלמיד צריך להבין שהפריסה נמדדת לפי ההחזר שהבנק
-#    מאשר, ולא לפי זה שהלקוחה ביקשה.
-real_months = amount // min(monthly, max_monthly)
+# ⚠️ **min במקום if.** הפריסה נמדדת לפי ההחזר שהבנק מאשר, ולא לפי
+#    זה שהלקוחה ביקשה — וזה מה שהופך את החלק הזה למשימה.
+approved_monthly = min(monthly, max_monthly)
+real_months = amount // approved_monthly
 
 print()
 print("=== ההחלטה ===")
 print("החזר מבוקש:", monthly)
-print("תשלומים בפועל:", real_months)
+print("החזר מאושר:", approved_monthly)
+print("פריסה:", real_months, "תשלומים")

@@ -14,7 +14,7 @@
 TOL = 0.01
 
 NEEDED = ["name", "income", "amount", "months", "has_account",
-          "monthly", "max_monthly", "real_months"]
+          "monthly", "max_monthly", "approved_monthly", "real_months"]
 
 
 def _v(key):
@@ -74,11 +74,16 @@ def test_cap_value_and_type():
     )
 
 
+def test_cap_actually_bound():
+    # הלקוחה ביקשה יותר מהמותר, ולכן המאושר הוא התקרה ולא הבקשה.
+    assert abs(_v("approved_monthly") - 1400) < TOL, (
+        f"approved_monthly יצא {_v('approved_monthly')} במקום 1400."
+    )
+    assert _v("approved_monthly") <= _v("max_monthly") + TOL
+
+
 def test_schedule_follows_the_cap():
-    # ⚠️ **הקלט הרשמי אינו מפריד בין שתי הדרכים.** ‏15000//1400 ו-
-    #    ‏15000//1500.0 נותנים שניהם 10, ולכן תלמיד שהתעלם מהתקרה
-    #    עובר כאן. ראה ההערה ב-meta.yml.
-    approved = min(_v("monthly"), _v("max_monthly"))
+    approved = _v("approved_monthly")
     assert abs(_v("real_months") - _v("amount") // approved) < TOL, (
         f"real_months יצא {_v('real_months')}. לפי החזר של {approved} "
         f"הפריסה היא {_v('amount') // approved}."
@@ -88,15 +93,15 @@ def test_schedule_follows_the_cap():
 # --- הפלט ---
 
 def test_output_lines():
-    wanted = ("שלום", "דנה לוי", "החזר מבוקש:", "תשלומים בפועל:")
+    wanted = ("שלום", "דנה לוי", "החזר מבוקש:", "החזר מאושר:", "פריסה:")
     absent = [w for w in wanted if w not in OUTPUT]
     assert not absent, f"חסר בפלט: {', '.join(absent)}"
 
 
 def test_schedule_line_shows_the_count():
     """שורת הפריסה מציגה את מספר התשלומים בפועל"""
-    row = [ln for ln in LINES if ln.strip().startswith("תשלומים בפועל:")]
-    assert row, "לא מצאתי שורה שמתחילה ב-'תשלומים בפועל:'"
+    row = [ln for ln in LINES if ln.strip().startswith("פריסה:")]
+    assert row, "לא מצאתי שורה שמתחילה ב-'פריסה:'"
     assert str(int(_v("real_months"))) in row[0], (
         f"השורה היא '{row[0].strip()}' ואין בה את הערך של real_months."
     )
