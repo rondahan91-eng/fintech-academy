@@ -32,21 +32,19 @@ print("החזר מאושר:", approved_monthly)
 print("פריסה:", real_months, "תשלומים")
 
 # ══ ההרחבה ══════════════════════════════════════════════════════════
-# ⚠️ שלוש הקריאות האלה חייבות לבוא אחרי החמש שלמעלה — input קורא
-#    את השורה הבאה בתור.
+# ⚠️ הקריאה הזאת חייבת לבוא אחרי החמש שלמעלה — input קורא את השורה
+#    הבאה בתור.
 
-income2 = int(input())
-amount2 = int(input())
-months2 = int(input())
+interest_rate = float(input())
 
-monthly2 = amount2 / months2
-max_monthly2 = income2 // 3
-approved_monthly2 = min(monthly2, max_monthly2)
+interest = amount * interest_rate
+total_debt = amount + interest
+real_monthly = total_debt / real_months
 
-real_months2 = amount2 // approved_monthly2
-last_payment2 = amount2 % approved_monthly2
+# ⚠️ **זה כל העניין של ההרחבה.** ההחזר שאושר היה בדיוק התקרה, ולכן
+#    הריבית לבדה דוחפת את הפריסה מעשרה תשלומים לאחד-עשר.
+months_with_interest = total_debt // approved_monthly
 
 print()
-print("=== הבקשה השנייה ===")
-print("החזר מאושר · שני:", approved_monthly2)
-print("פריסה · שני:", real_months2, "תשלומים ועוד", last_payment2)
+print("=== אחרי הריבית ===")
+print("פריסה עם ריבית:", months_with_interest, "תשלומים")

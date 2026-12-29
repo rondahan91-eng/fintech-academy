@@ -1077,12 +1077,16 @@ body.hl #code::selection { background: #3D6FE5; color: #FFFFFF; }
 .steps button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 .step-label {
-  flex: none; display: flex; align-items: center; gap: 5px; margin-top: 8px;
+  flex: none; display: flex; align-items: baseline; gap: 5px; margin-top: 8px;
 }
 .step-label[hidden] { display: none; }
+/* ⚠️ **שתי שורות, לא אחת.** ‏nowrap חתך כל כותרת ארוכה מרוחב
+   העמודה — ‏"חלק א' — שלוש שורות קלט נוספות" הגיע למסך כ-"חלק א' —
+   שלוש שורות…", ושם המנה הוא כל מה שאומר לתלמיד מה בתוכה. */
 .step-label b {
   flex: 1; min-width: 0; font: 600 13px var(--ui); color: var(--navy);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  overflow: hidden; display: -webkit-box;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
 }
 /* מנה שממשיכה את המקטע הקודם. אותו שם, בצבע שקט יותר. */
 .step-label b.cont { color: var(--slate); }
