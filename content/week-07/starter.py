@@ -18,7 +18,7 @@ print("=== בקשת הלוואה ===")
 
 # --- חלק ג': הכלל של הבנק ---
 
-# max_monthly, approved_monthly, real_months, last_payment
+# max_monthly, real_months
 
 
 print()
